@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="bn" dir="ltr" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22vsLogoGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236d0fa8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233b1496%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d4db8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2224%22%20fill%3D%22url%28%23vsLogoGrad%29%22%2F%3E%3Cpath%20d%3D%22M50%2019c10%203.6%2020%207.2%2027%2011.4%201.2%2015.4-1%2029.6-8%2040.6C64%2079%2057%2085%2050%2088c-7-3-14-9-19-17-7-11-9.2-25.2-8-40.6C30%2026.2%2040%2022.6%2050%2019Z%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2252%22%20r%3D%2215.5%22%20fill%3D%22%233a0d8f%22%2F%3E%3Cpath%20d%3D%22M45.5%2044.8%2058.8%2052%2045.5%2059.2Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2270.5%22%20cy%3D%2273.5%22%20r%3D%229%22%20fill%3D%22%232e0a7a%22%2F%3E%3Cpath%20d%3D%22m66%2073.6%203.2%203.2%206-6.4%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>VideoSafe Prototype v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var s=JSON.parse(localStorage.getItem("videosafe-prototype-settings")||"null");var th=["blue","green","purple","orange","black"];document.documentElement.setAttribute("data-theme",(s&&th.indexOf(s.theme)>-1)?s.theme:"blue");}catch(e){document.documentElement.setAttribute("data-theme","blue");}})();
+</script>
+<style>
+:root{
+  --bg:#edf2f8; --surface:#ffffff; --surface2:#f2f6fb; --ink:#13202e; --muted:#5a6b7c;
+  --line:#d3deeb; --brand:#1565c0; --brand-ink:#ffffff; --brand-soft:#e1edfb;
+  --amber:#b45309; --amber-soft:#fdf0dc; --red:#b42318; --red-soft:#fdecea;
+  --green:#0b6e4f; --green-soft:#e2f2ea; --navy:#123a5c; --shadow:0 10px 30px rgba(18,33,28,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c141f; --surface:#152231; --surface2:#1a2a3d; --ink:#eaf2fb; --muted:#a5b8cc;
+    --line:#2a3d55; --brand:#64b5f6; --brand-ink:#06233f; --brand-soft:#17334f;
+    --amber:#f2b15c; --amber-soft:#3a2a12; --red:#ff9a8f; --red-soft:#3d1a16;
+    --green:#5fd6a8; --green-soft:#17362a; --navy:#0a2a44; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+
+/* Theme colours (Settings): blue is the default palette above */
+html[data-theme="green"]{
+  --bg:#e9f4ee; --surface2:#eef7f1; --line:#c9dfd2;
+  --brand:#0b6e4f; --brand-ink:#ffffff; --brand-soft:#dcf0e5; --navy:#074d37;
+}
+html[data-theme="purple"]{
+  --bg:#f1ecfa; --surface2:#f6f2fc; --line:#d9cbef;
+  --brand:#6a1b9a; --brand-ink:#ffffff; --brand-soft:#efe3fa; --navy:#3d0f63;
+}
+html[data-theme="orange"]{
+  --bg:#fbf0e4; --surface2:#fdf6ee; --line:#eed3ba;
+  --brand:#b63f06; --brand-ink:#ffffff; --brand-soft:#fde8d7; --navy:#7c2d08;
+}
+html[data-theme="black"]{
+  color-scheme:dark;
+  --bg:#0a0a0a; --surface:#171717; --surface2:#222222; --ink:#f5f5f5; --muted:#c9c9c9;
+  --line:#3d3d3d; --brand:#f5f5f5; --brand-ink:#111111; --brand-soft:#2b2b2b;
+  --amber:#f2b15c; --amber-soft:#3a2a12; --red:#ff9a8f; --red-soft:#3d1a16;
+  --green:#5fd6a8; --green-soft:#17362a; --navy:#000000; --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+html[data-theme="black"] .switch .thumb{background:#111111;border:1px solid #777777}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="green"]{
+    --bg:#0a1712; --surface:#12241c; --surface2:#183026; --line:#27473a;
+    --brand:#52d6a4; --brand-ink:#03231a; --brand-soft:#173a2d; --navy:#06392a;
+  }
+  :root[data-theme="purple"]{
+    --bg:#140f22; --surface:#1e1833; --surface2:#271f42; --line:#3d3263;
+    --brand:#c4a1f2; --brand-ink:#2a0a4a; --brand-soft:#2e2150; --navy:#2a1250;
+  }
+  :root[data-theme="orange"]{
+    --bg:#1d120a; --surface:#2a1c11; --surface2:#352416; --line:#513a26;
+    --brand:#ffb26b; --brand-ink:#3d1c02; --brand-soft:#402a16; --navy:#4a2408;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hind Siliguri","Noto Sans Devanagari","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand);font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 140px}
+#step1,#draftsSection,#historySection,#settingsBottom{scroll-margin-top:14px}
+[dir="rtl"] .result ul,[dir="rtl"] .checklist ol{padding-inline-start:24px}
+
+/* Prototype banner */
+.banner{
+  background:var(--navy);color:#fff;text-align:center;
+  padding:10px 16px;font-weight:600;font-size:15px;line-height:1.45;
+}
+@media (prefers-color-scheme:dark){.banner{color:#eaf4ff}}
+.banner strong{color:#ffd98a}
+
+/* Settings */
+.settings{margin-top:20px}
+.settings h2{display:flex;align-items:center;gap:10px}
+.settings h2 svg{width:26px;height:26px;flex:none;color:var(--brand)}
+.settings-grid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.settings-grid{grid-template-columns:1fr 1fr;column-gap:28px}}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--line);min-height:60px;
+}
+.set-row .k{font-weight:600}
+.set-row .v{color:var(--muted);text-align:end;overflow-wrap:anywhere;min-width:0}
+.set-row .v a{overflow-wrap:anywhere}
+.set-row select{
+  background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;min-height:50px;font-weight:600;max-width:220px;
+}
+.set-row select:focus{outline:3px solid var(--brand);outline-offset:1px}
+.theme-row{flex-wrap:wrap}
+.theme-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;min-width:0;flex:1 1 0}
+.theme-opt{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 13px;min-height:44px;
+}
+.theme-opt input{width:18px;height:18px;accent-color:var(--brand);margin:0;flex:none}
+.theme-opt:has(input:checked){background:var(--brand-soft);border-color:var(--brand);font-weight:700}
+.theme-opt:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:2px}
+.theme-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);flex:none}
+.dot-blue{background:#1565c0}.dot-green{background:#0b6e4f}.dot-purple{background:#6a1b9a}
+.dot-orange{background:#e65100}.dot-black{background:#111111}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{
+  width:58px;height:32px;border-radius:999px;background:var(--line);flex:none;
+  display:inline-flex;align-items:center;padding:3px;transition:background .15s;
+}
+.switch .thumb{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .15s}
+.switch input:checked + .track{background:var(--brand)}
+.switch input:checked + .track .thumb{transform:translateX(26px)}
+[dir="rtl"] .switch input:checked + .track .thumb{transform:translateX(-26px)}
+.switch input:focus-visible + .track{outline:3px solid var(--brand);outline-offset:2px}
+.settings .btn.primary{margin-top:18px}
+.settings-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.settings-links a{
+  flex:1 1 160px;text-align:center;text-decoration:none;color:var(--ink);
+  background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;
+}
+.settings-msg{color:var(--green);font-weight:600;min-height:24px;margin:10px 0 0;text-align:center}
+
+/* Hero */
+.hero{padding:28px 0 8px;text-align:center}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:14px;text-align:start}
+.logo{width:64px;height:64px;flex:none;display:block}
+.brand-row .tagline{text-align:start}
+@media(max-width:380px){.logo{width:54px;height:54px}.brand-row{gap:11px}}
+.hero h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.15;font-weight:700}
+.hero h1 .ver{color:var(--brand);font-size:.55em;font-weight:600;white-space:nowrap}
+.tagline{margin:4px 0 0;color:var(--muted);font-weight:600;letter-spacing:.14em;font-size:13px}
+.hero p.lede{margin:14px auto 0;max-width:620px;color:var(--muted)}
+.honesty{
+  margin:18px auto 0;max-width:680px;background:var(--amber-soft);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;text-align:start;
+}
+.honesty strong{color:var(--amber)}
+
+/* Step nav */
+.steps-nav{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+.steps-nav a{
+  flex:1 1 30%;min-width:100px;text-align:center;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:12px 8px;font-weight:600;font-size:15px;line-height:1.35;
+  display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-height:56px;
+}
+.steps-nav a .n{
+  width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+}
+.steps-nav a small{color:var(--muted);font-weight:500}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 20px;margin-top:20px;
+}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.card .sub{margin:0 0 16px;color:var(--muted)}
+.card h3{margin:22px 0 8px;font-size:19px}
+
+/* Upload */
+.drop{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  border:2px dashed var(--brand);border-radius:var(--radius);background:var(--brand-soft);
+  padding:28px 18px;cursor:pointer;min-height:120px;justify-content:center;position:relative;
+}
+.drop svg{width:40px;height:40px;color:var(--brand)}
+.drop .big{font-size:20px;font-weight:700}
+.drop .small{color:var(--muted);font-size:15px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--brand);outline-offset:2px}
+.privacy-note{margin:10px 0 0;color:var(--muted);font-size:15px;text-align:center}
+video.preview{
+  width:100%;max-height:420px;background:#000;border-radius:14px;margin-top:16px;display:none;
+}
+.meta{display:none;margin-top:16px}
+.meta.show{display:block}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.meta-item{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.meta-item .k{color:var(--muted);font-size:14px}
+.meta-item .v{font-weight:600;overflow-wrap:anywhere}
+.meta-item.wide{grid-column:1/-1}
+
+/* Fields */
+label.field{display:block;margin-top:16px;font-weight:600}
+input[type=text],textarea{
+  width:100%;margin-top:6px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:12px;padding:13px 14px;min-height:52px;
+}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.count{color:var(--muted);font-size:14px;font-weight:400}
+
+/* Declaration radios */
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:16px 0 0}
+legend{font-weight:600;padding:0 6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choices label{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;
+  min-height:48px;font-weight:500;
+}
+.choices input{width:20px;height:20px;accent-color:var(--brand);margin:0;flex:none}
+.choices label:has(input:checked){background:var(--brand-soft);border-color:var(--brand);font-weight:600}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:14px;border:1px solid var(--line);background:var(--surface2);
+  padding:14px 22px;min-height:56px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);
+}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);width:100%}
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-row .btn{flex:1 1 200px}
+.btn.small{min-height:48px;font-size:16px;padding:10px 16px}
+.btn.danger{color:var(--red)}
+
+/* Result */
+.not-checked{
+  border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;
+  color:var(--muted);background:var(--surface2);margin-bottom:16px;
+}
+.not-checked .big{font-size:20px;font-weight:700;color:var(--ink)}
+.result{display:none;border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid var(--line)}
+.result.show{display:block}
+.result.low{background:var(--green-soft)}
+.result.mid{background:var(--amber-soft)}
+.result.high{background:var(--red-soft)}
+.risk-badge{display:inline-block;font-size:26px;font-weight:700;line-height:1.3}
+.result.low .risk-badge{color:var(--green)}
+.result.mid .risk-badge{color:var(--amber)}
+.result.high .risk-badge{color:var(--red)}
+.result ul{margin:8px 0 0;padding-inline-start:22px}
+.result li{margin:5px 0;overflow-wrap:anywhere}
+.result h4{margin:16px 0 4px;font-size:17px}
+.disclaimer{color:var(--muted);font-size:15px;margin:14px 0 0}
+
+/* Platforms */
+.platforms{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.platforms{grid-template-columns:repeat(2,1fr)}}
+.platforms label{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface2);padding:16px;cursor:pointer;min-height:64px;font-weight:700;font-size:19px;
+}
+.platforms input{width:26px;height:26px;accent-color:var(--brand);margin:0;flex:none}
+.platforms label:has(input:checked){background:var(--brand-soft);border-color:var(--brand)}
+.platforms label small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.copy-block{
+  white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);
+  border:1px solid var(--line);border-radius:14px;padding:16px;min-height:96px;margin-top:8px;
+}
+.copy-block.empty{color:var(--muted)}
+.checklist{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface2)}
+.checklist h4{margin:0 0 8px;font-size:18px}
+.checklist ol{margin:0;padding-inline-start:24px}
+.checklist li{margin:6px 0}
+.checklist .manual-note{margin:10px 0 0;font-weight:700;color:var(--brand)}
+.empty-note{color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+.copied{color:var(--green);font-weight:600;min-height:24px;margin-top:8px}
+
+/* History / drafts */
+.entry{
+  display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--surface2);
+}
+.entry .info{min-width:0}
+.entry .t{font-weight:600;overflow-wrap:anywhere}
+.entry .d{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.entry .acts{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.pill.low{background:var(--green-soft);color:var(--green)}
+.pill.mid{background:var(--amber-soft);color:var(--amber)}
+.pill.high{background:var(--red-soft);color:var(--red)}
+
+/* Bottom navigation bar */
+.bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(560px,calc(100% - 20px));
+  display:flex;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 14px 38px rgba(10,30,55,.22);padding:6px;
+}
+.bottom-nav a{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:var(--ink);border-radius:999px;
+  -webkit-tap-highlight-color:transparent;
+}
+.bottom-nav a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.bn-inner{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:min(68px,100%);aspect-ratio:1;border-radius:50%;padding:4px 1px;
+}
+.bn-inner svg{width:22px;height:22px;flex:none;color:var(--brand)}
+.bn-label{font-size:12.5px;font-weight:600;line-height:1.25;white-space:nowrap;text-align:center}
+.bottom-nav a.active .bn-inner{background:var(--brand);color:var(--brand-ink)}
+.bottom-nav a.active .bn-inner svg{color:var(--brand-ink)}
+.bottom-nav a.active .bn-label{font-weight:700}
+@media(max-width:380px){.bn-label{font-size:11.5px}.bn-inner svg{width:20px;height:20px}}
+
+footer{margin-top:32px;text-align:center;color:var(--muted);font-size:15px;line-height:1.7}
+footer a{padding:6px 4px;display:inline-block}
+@media(max-width:480px){
+  .meta-grid{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .entry{flex-direction:column}
+  .entry .acts{justify-content:flex-start}
+  .set-row{flex-wrap:wrap}
+  .set-row select{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="banner" id="top" data-i18n-html="banner"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand-row">
+      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="VideoSafe logo"><defs><linearGradient id="vsLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d0fa8"/><stop offset=".55" stop-color="#3b1496"/><stop offset="1" stop-color="#0d4db8"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="24" fill="url(#vsLogoGrad)"/><path d="M50 19c10 3.6 20 7.2 27 11.4 1.2 15.4-1 29.6-8 40.6C64 79 57 85 50 88c-7-3-14-9-19-17-7-11-9.2-25.2-8-40.6C30 26.2 40 22.6 50 19Z" fill="#fff"/><circle cx="50" cy="52" r="15.5" fill="#3a0d8f"/><path d="M45.5 44.8 58.8 52 45.5 59.2Z" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><circle cx="70.5" cy="73.5" r="9" fill="#2e0a7a"/><path d="m66 73.6 3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h1>VideoSafe <span class="ver">v1.1 Prototype</span></h1>
+        <p class="tagline">ONE UPLOAD • EVERYWHERE</p>
+      </div>
+    </div>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="honesty" data-i18n-html="honesty"></div>
+  </header>
+
+  <nav class="steps-nav" data-i18n-aria="stepsNav">
+    <a href="#step1"><span class="n">1</span><span data-i18n="nav1"></span><small data-i18n="nav1s"></small></a>
+    <a href="#step2"><span class="n">2</span><span data-i18n="nav2"></span><small data-i18n="nav2s"></small></a>
+    <a href="#step3"><span class="n">3</span><span data-i18n="nav3"></span><small data-i18n="nav3s"></small></a>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="card" id="step1">
+    <h2 data-i18n="s1title"></h2>
+    <p class="sub" data-i18n="s1sub"></p>
+
+    <label class="drop" for="videoFile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-linecap="round"/></svg>
+      <span class="big" data-i18n="chooseVideo"></span>
+      <span class="small" data-i18n="chooseVideoSmall"></span>
+      <input type="file" id="videoFile" accept="video/*">
+    </label>
+    <p class="privacy-note" data-i18n="privacyNote"></p>
+
+    <video class="preview" id="preview" controls playsinline></video>
+
+    <div class="meta" id="meta" aria-live="polite">
+      <div class="meta-grid">
+        <div class="meta-item wide"><div class="k" data-i18n="fileName"></div><div class="v" id="mName">—</div></div>
+        <div class="meta-item"><div class="k" data-i18n="fileSize"></div><div class="v" id="mSize">—</div></div>
+        <div class="meta-item"><div class="k" data-i18n="fileType"></div><div class="v" id="mType">—</div></div>
+        <div class="meta-item"><div class="k" data-i18n="duration"></div><div class="v" id="mDuration">—</div></div>
+        <div class="meta-item"><div class="k" data-i18n="resolution"></div><div class="v" id="mRes">—</div></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn small danger" id="removeVideo" data-i18n="removeVideo"></button>
+      </div>
+    </div>
+
+    <label class="field" for="title"><span data-i18n="titleLabel"></span> <span class="count" id="titleCount"></span></label>
+    <input type="text" id="title" data-i18n-ph="titlePh" autocomplete="off">
+
+    <label class="field" for="caption" data-i18n="captionLabel"></label>
+    <textarea id="caption" data-i18n-ph="captionPh"></textarea>
+
+    <label class="field" for="hashtags" data-i18n="hashtagsLabel"></label>
+    <input type="text" id="hashtags" placeholder="#vlog #sylhet #travel" autocomplete="off">
+
+    <h3><span data-i18n="declarationTitle"></span> <span style="color:var(--muted);font-size:15px;font-weight:500" data-i18n="declarationSub"></span></h3>
+
+    <fieldset>
+      <legend data-i18n="q1"></legend>
+      <div class="choices">
+        <label><input type="radio" name="own" value="yes"><span data-i18n="q1yes"></span></label>
+        <label><input type="radio" name="own" value="no"><span data-i18n="q1no"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="q2"></legend>
+      <div class="choices">
+        <label><input type="radio" name="music" value="own"><span data-i18n="q2own"></span></label>
+        <label><input type="radio" name="music" value="library"><span data-i18n="q2lib"></span></label>
+        <label><input type="radio" name="music" value="licensed"><span data-i18n="q2lic"></span></label>
+        <label><input type="radio" name="music" value="other"><span data-i18n="q2other"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="q3"></legend>
+      <div class="choices">
+        <label><input type="radio" name="clip" value="no"><span data-i18n="no"></span></label>
+        <label><input type="radio" name="clip" value="yes"><span data-i18n="yes"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="q4"></legend>
+      <div class="choices">
+        <label><input type="radio" name="permission" value="yes"><span data-i18n="q4yes"></span></label>
+        <label><input type="radio" name="permission" value="no"><span data-i18n="q4no"></span></label>
+        <label><input type="radio" name="permission" value="na"><span data-i18n="q4na"></span></label>
+      </div>
+    </fieldset>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="saveDraft" data-i18n="saveDraft"></button>
+      <button type="button" class="btn danger" id="resetAll" data-i18n="reset"></button>
+    </div>
+    <p class="copied" id="draftMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card" id="step2">
+    <h2 data-i18n="s2title"></h2>
+    <p class="sub" data-i18n="s2sub"></p>
+
+    <div class="not-checked" id="notChecked">
+      <div class="big" data-i18n="notChecked"></div>
+      <div data-i18n="notCheckedSub"></div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <button type="button" class="btn primary" id="checkBtn" data-i18n="checkBtn"></button>
+    <p class="disclaimer" data-i18n="disclaimer"></p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="step3">
+    <h2 data-i18n="s3title"></h2>
+    <p class="sub" data-i18n-html="s3sub"></p>
+
+    <div class="platforms">
+      <label><input type="checkbox" class="platform" value="tiktok"><span>TikTok<small data-i18n="chooseYourself"></small></span></label>
+      <label><input type="checkbox" class="platform" value="youtube"><span>YouTube<small data-i18n="chooseYourself"></small></span></label>
+      <label><input type="checkbox" class="platform" value="facebook"><span>Facebook<small data-i18n="chooseYourself"></small></span></label>
+      <label><input type="checkbox" class="platform" value="instagram"><span>Instagram<small data-i18n="manualOnly"></small></span></label>
+    </div>
+
+    <h3 data-i18n="copyCaptionTitle"></h3>
+    <div class="copy-block empty" id="copyBlock"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="copyBtn" data-i18n="copyBtn"></button>
+    </div>
+    <p class="copied" id="copyMsg" aria-live="polite"></p>
+
+    <div id="checklists"></div>
+    <div class="empty-note" id="noPlatform" data-i18n="noPlatform"></div>
+  </section>
+
+  <!-- DRAFTS & HISTORY -->
+  <section class="card" id="saved">
+    <h2 data-i18n="savedTitle"></h2>
+    <p class="sub" data-i18n="savedSub"></p>
+
+    <h3 id="draftsSection" data-i18n="draftsTitle"></h3>
+    <div id="draftList"></div>
+    <div class="empty-note" id="draftEmpty" data-i18n="draftEmpty"></div>
+
+    <h3 id="historySection" data-i18n="historyTitle"></h3>
+    <div id="historyList"></div>
+    <div class="empty-note" id="historyEmpty" data-i18n="historyEmpty"></div>
+    <div class="btn-row" id="clearHistoryRow" style="display:none">
+      <button type="button" class="btn small danger" id="clearHistory" data-i18n="clearHistory"></button>
+    </div>
+  </section>
+
+  <!-- SETTINGS (BOTTOM) -->
+  <section class="card settings" id="settingsBottom" aria-label="Settings">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c.24.7.86 1.26 1.55 1.51.62.23 1.3.1 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.44.57-.57 1.25-.34 1.87.25.69.81 1.31 1.51 1.55H21a2 2 0 1 1 0 4h-.09c-.7.24-1.26.86-1.51 1Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="settings"></span></h2>
+    <div class="settings-grid">
+      <div class="set-row">
+        <span class="k" data-i18n="language"></span>
+        <select class="lang-select" aria-label="Language">
+          <option value="bn">বাংলা (Bangla)</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="ur">اردو (Urdu)</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <span class="k" data-i18n="notification"></span>
+        <label class="switch">
+          <input type="checkbox" class="notif-toggle">
+          <span class="track"><span class="thumb"></span></span>
+          <span class="notif-state"></span>
+        </label>
+      </div>
+      <div class="set-row theme-row">
+        <span class="k" data-i18n="theme"></span>
+        <span class="theme-options">
+          <label class="theme-opt"><input type="radio" name="theme" value="blue" checked><span class="theme-dot dot-blue"></span><span data-i18n="blue"></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="green"><span class="theme-dot dot-green"></span><span data-i18n="green"></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="purple"><span class="theme-dot dot-purple"></span><span data-i18n="purple"></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="orange"><span class="theme-dot dot-orange"></span><span data-i18n="orange"></span></label>
+          <label class="theme-opt"><input type="radio" name="theme" value="black"><span class="theme-dot dot-black"></span><span data-i18n="black"></span></label>
+        </span>
+      </div>
+      <div class="set-row">
+        <span class="k" data-i18n="email"></span>
+        <span class="v"><a href="mailto:videosafeautopost@gmail.com">videosafeautopost@gmail.com</a></span>
+      </div>
+      <div class="set-row">
+        <span class="k" data-i18n="developer"></span>
+        <span class="v">Abdul Amin, Sylhet, Bangladesh</span>
+      </div>
+      <div class="set-row">
+        <span class="k" data-i18n="version"></span>
+        <span class="v">1.0.0</span>
+      </div>
+    </div>
+    <button type="button" class="btn primary save-settings" data-i18n="saveSettings"></button>
+    <p class="settings-msg" aria-live="polite"></p>
+    <div class="settings-links">
+      <a href="https://videosafe-website.netlify.app/privacy.html" target="_blank" rel="noopener" data-i18n="privacy"></a>
+      <a href="https://videosafe-website.netlify.app/terms.html" target="_blank" rel="noopener" data-i18n="terms"></a>
+    </div>
+  </section>
+
+  <footer>
+    <div><span data-i18n="developer"></span>: <b>Abdul Amin</b>, Sylhet, Bangladesh</div>
+    <div><span data-i18n="version"></span>: 1.0.0</div>
+    <div><span data-i18n="email"></span>: <a href="mailto:videosafeautopost@gmail.com">videosafeautopost@gmail.com</a></div>
+    <div>
+      <a href="https://videosafe-website.netlify.app/privacy.html" target="_blank" rel="noopener" data-i18n="privacy"></a> ·
+      <a href="https://videosafe-website.netlify.app/terms.html" target="_blank" rel="noopener" data-i18n="terms"></a>
+    </div>
+  </footer>
+
+</div>
+
+<nav class="bottom-nav" data-i18n-aria="bottomNav">
+  <a href="#top" data-nav="home" class="active" aria-current="true"><span class="bn-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.8V20h13V9.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.8 20v-5.2h4.4V20" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bn-label" data-i18n="navHome"></span></span></a>
+  <a href="#historySection" data-nav="history"><span class="bn-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bn-label" data-i18n="navHistory"></span></span></a>
+  <a href="#step1" data-nav="upload"><span class="bn-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 15.5v-11m0 0L8 8.5m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5" stroke-linecap="round"/></svg><span class="bn-label" data-i18n="navUpload"></span></span></a>
+  <a href="#draftsSection" data-nav="drafts"><span class="bn-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 3.5h7L19 8.5v12H7z" stroke-linejoin="round"/><path d="M14 3.5v5h5" stroke-linejoin="round"/><path d="M9.8 13h4.4M9.8 16.5h4.4" stroke-linecap="round"/></svg><span class="bn-label" data-i18n="draftsTitle"></span></span></a>
+  <a href="#settingsBottom" data-nav="settings"><span class="bn-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c.24.7.86 1.26 1.55 1.51.62.23 1.3.1 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.44.57-.57 1.25-.34 1.87.25.69.81 1.31 1.51 1.55H21a2 2 0 1 1 0 4h-.09c-.7.24-1.26.86-1.51 1Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bn-label" data-i18n="settings"></span></span></a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var I18N = {
+  bn: {
+    banner:"<strong>Prototype — লাইভ সাইট নয়।</strong> এটি পরীক্ষার জন্য আলাদা প্রোটোটাইপ। আসল প্ল্যাটফর্ম লগইন / অটো-পোস্ট এখনো তৈরি হয়নি।",
+    settings:"সেটিংস", language:"ভাষা", notification:"নোটিফিকেশন", on:"চালু (ON)", off:"বন্ধ (OFF)",
+    theme:"থিম", blue:"নীল (Blue)", email:"ইমেইল", developer:"ডেভেলপার", version:"ভার্সন",
+    saveSettings:"সেটিংস সেভ করুন", privacy:"গোপনীয়তা নীতি (Privacy)", terms:"শর্তাবলি (Terms)",
+    settingsSaved:"সেটিংস সেভ হয়েছে।",
+    navHome:"হোম", navHistory:"ইতিহাস", navUpload:"আপলোড", bottomNav:"নিচের মেনু",
+    lede:"পোস্ট করার আগে ভিডিও বাছুন, নিজের তথ্য দিয়ে ঝুঁকি বুঝুন, তারপর পোস্টের প্রস্তুতি গুছিয়ে নিন — সব বাংলায়, ধাপে ধাপে।",
+    honesty:"<strong>সৎ কথা:</strong> এই প্রোটোটাইপে কোনো আসল কপিরাইট ডাটাবেস চেক হয় না, আর TikTok / YouTube / Facebook / Instagram-এ লগইন বা অটো-পোস্টও এখনো তৈরি হয়নি। ঝুঁকি চেকটি শুধু আপনার দেওয়া উত্তর আর লেখা দেখে একটি <b>সাহায্যকারী ধারণা</b> দেয় — এটি আইনি গ্যারান্টি নয়। আসল পোস্টিং আসবে API অনুমোদনের পরে।",
+    stepsNav:"ধাপসমূহ", nav1:"ভিডিও বাছুন", nav1s:"ধাপ ১", nav2:"ঝুঁকি চেক", nav2s:"ধাপ ২", nav3:"পোস্ট প্রস্তুতি", nav3s:"ধাপ ৩",
+    s1title:"ধাপ ১: ভিডিও ও তথ্য", s1sub:"নিজের ডিভাইস থেকে ভিডিও বাছুন। প্রিভিউ আর ফাইলের আসল তথ্য এখানেই দেখা যাবে।",
+    chooseVideo:"ভিডিও বাছুন", chooseVideoSmall:"নিজের ডিভাইস থেকে একটি ভিডিও বেছে নিন",
+    privacyNote:"ভিডিওটি কোথাও আপলোড হয় না — এটি আপনার ডিভাইসেই থাকে, শুধু এই পেজে প্রিভিউ দেখায়।",
+    fileName:"ফাইলের নাম", fileSize:"সাইজ", fileType:"ধরন", duration:"দৈর্ঘ্য", resolution:"রেজোলিউশন",
+    removeVideo:"ভিডিও সরিয়ে ফেলুন",
+    titleLabel:"শিরোনাম", titlePh:"যেমন: সিলেটে আমার সকালের হাঁটা",
+    captionLabel:"ক্যাপশন", captionPh:"ভিডিও সম্পর্কে নিজের ভাষায় লিখুন…", hashtagsLabel:"হ্যাশট্যাগ",
+    declarationTitle:"নিজের ঘোষণা", declarationSub:"সৎ উত্তর দিন, ঝুঁকি চেক এগুলোর উপরই দাঁড়িয়ে",
+    q1:"১. ভিডিওটি কি আপনার নিজের রেকর্ড করা?", q1yes:"হ্যাঁ, নিজের রেকর্ড করা", q1no:"না, অন্যের / ডাউনলোড করা",
+    q2:"২. ভিডিওতে গান / মিউজিকের উৎস কী?", q2own:"নিজের গান / কোনো গান নেই", q2lib:"প্ল্যাটফর্মের লাইব্রেরি থেকে", q2lic:"লাইসেন্স কেনা আছে", q2other:"অন্যের গান / জানি না",
+    q3:"৩. অন্য কারো ক্লিপ বা ছবি ব্যবহার করেছেন কি?", yes:"হ্যাঁ", no:"না",
+    q4:"৪. অন্যের কিছু ব্যবহার করে থাকলে, অনুমতি আছে কি?", q4yes:"হ্যাঁ, অনুমতি আছে", q4no:"না, অনুমতি নেই", q4na:"প্রযোজ্য নয় (সব নিজের)",
+    saveDraft:"খসড়া সেভ করুন", reset:"নতুন করে শুরু",
+    s2title:"ধাপ ২: ঝুঁকি চেক", s2sub:"আপনার ঘোষণা আর শিরোনাম/ক্যাপশনের লেখা দেখে ঝুঁকির ধারণা দেওয়া হবে, কারণসহ। কোনো ভুয়া শতাংশ বা ডাটাবেস মিল দেখানো হবে না।",
+    notChecked:"এখনো চেক করা হয়নি", notCheckedSub:"উপরের তথ্য দিয়ে নিচের বাটনে চাপ দিন।",
+    checkBtn:"ঝুঁকি চেক করুন",
+    disclaimer:"মনে রাখবেন: এটি শুধু একটি সাহায্যকারী ধারণা, আইনি গ্যারান্টি নয়। চূড়ান্ত সিদ্ধান্ত প্রতিটি প্ল্যাটফর্মের নিজস্ব সিস্টেমই নেয়।",
+    s3title:"ধাপ ৩: পোস্টের প্রস্তুতি",
+    s3sub:"কোথায় পোস্ট করবেন নিজে বেছে নিন। ক্যাপশন কপি করে নিজে পোস্ট করার চেকলিস্ট এখানে পাবেন। <b>আসল লগইন / অটো-পোস্ট এখনো তৈরি হয়নি</b> — সেটি আসবে API অনুমোদনের পরে, তাই এখানে কোনো ভুয়া পোস্ট বাটন নেই।",
+    chooseYourself:"নিজে বেছে নিন", copyCaptionTitle:"কপি করার মতো ক্যাপশন",
+    copyEmpty:"শিরোনাম, ক্যাপশন আর হ্যাশট্যাগ লিখলেই এখানে সাজানো লেখা তৈরি হবে।",
+    copyBtn:"ক্যাপশন কপি করুন",
+    noPlatform:"এখনো কোনো প্ল্যাটফর্ম বাছা হয়নি। উপরে TikTok, YouTube, Facebook বা Instagram বেছে নিলে সেই প্ল্যাটফর্মে নিজে পোস্ট করার ধাপগুলো এখানে আসবে।",
+    savedTitle:"খসড়া ও ইতিহাস", savedSub:"খসড়া আর চেকের সারসংক্ষেপ শুধু এই ব্রাউজারেই সেভ থাকে — কোনো সার্ভারে যায় না।",
+    draftsTitle:"খসড়া", draftEmpty:"কোনো খসড়া নেই। ধাপ ১-এ তথ্য লিখে “খসড়া সেভ করুন” চাপ দিলে এখানে থাকবে।",
+    historyTitle:"চেকের ইতিহাস", historyEmpty:"কোনো চেকের ইতিহাস নেই। ঝুঁকি চেক করলেই তার সারসংক্ষেপ এখানে জমা হবে।",
+    clearHistory:"ইতিহাস মুছে ফেলুন",
+    unknown:"জানা যায়নি", reading:"পড়া হচ্ছে…", couldNotRead:"পড়া যায়নি",
+    hour:"ঘণ্টা", minute:"মিনিট", second:"সেকেন্ড", chars:"অক্ষর",
+    copyNoText:"কপি করার মতো লেখা এখনো নেই — আগে শিরোনাম বা ক্যাপশন লিখুন।",
+    copiedMsg:"কপি হয়ে গেছে। এখন প্ল্যাটফর্মের অ্যাপে গিয়ে পেস্ট করুন।",
+    copyFail:"কপি করা যায়নি — লেখাটি নিজে সিলেক্ট করে কপি করুন।",
+    draftOpened:"খসড়া খোলা হয়েছে। ভিডিও ফাইলটি আবার বেছে নিতে হবে (ফাইল সেভ থাকে না)।",
+    draftSaved:"খসড়া সেভ হয়েছে — শুধু এই ব্রাউজারে। নিচে “খসড়া ও ইতিহাস” অংশে পাবেন।",
+    resetMsg:"নতুন করে শুরু হয়েছে। সেভ করা খসড়া ও ইতিহাস আগের মতোই আছে।",
+    untitledDraft:"(শিরোনাম ছাড়া খসড়া)", untitled:"(শিরোনাম ছাড়া)", open:"খুলুন", del:"মুছুন",
+    noVideoChosen:"ভিডিও বাছা হয়নি",
+    riskLow:"ঝুঁকি: কম", riskMid:"ঝুঁকি: মাঝারি", riskHigh:"ঝুঁকি: বেশি",
+    riskIntro:"এই ধারণা এসেছে শুধু আপনার ঘোষণা আর লেখা থেকে — কোনো ডাটাবেসের সঙ্গে মিলিয়ে দেখা হয়নি, তাই কোনো শতাংশও নেই।",
+    upTitle:"যা ঝুঁকি বাড়িয়েছে", downTitle:"যা ঝুঁকি কমিয়েছে", actionsTitle:"ঝুঁকি কমাতে এখন যা করবেন",
+    rNoVideo:"এখনো কোনো ভিডিও বাছা হয়নি, তাই ফাইলের তথ্য যাচাই করা যায়নি।",
+    aNoVideo:"ধাপ ১-এ নিজের ডিভাইস থেকে ভিডিওটি বেছে প্রিভিউ দেখে নিন।",
+    rVideoChosen:"ভিডিও বাছা হয়েছে এবং প্রিভিউতে দেখা যাচ্ছে: {x}",
+    rOwnYes:"ভিডিওটি আপনার নিজের রেকর্ড করা — এটি ঝুঁকি কমায়।",
+    rOwnNo:"ভিডিওটি নিজের রেকর্ড করা নয় (অন্যের / ডাউনলোড করা) — এটি সবচেয়ে বড় ঝুঁকি।",
+    aOwnNo:"সম্ভব হলে নিজে রেকর্ড করা ভিডিও ব্যবহার করুন; অন্যের ভিডিও হলে লিখিত অনুমতি ছাড়া পোস্ট করবেন না।",
+    rOwnUnknown:"ভিডিওটি নিজের কিনা জানানো হয়নি।", aOwnUnknown:"ধাপ ১-এ “নিজের রেকর্ড করা কিনা” প্রশ্নের উত্তর দিন।",
+    rMusicOwn:"গান নিজের অথবা কোনো গান নেই — ঝুঁকি কম।",
+    rMusicLib:"প্ল্যাটফর্মের লাইব্রেরির গান ব্যবহার করছেন।",
+    aMusicLib:"মনে রাখুন: এক প্ল্যাটফর্মের লাইব্রেরির গান অন্য প্ল্যাটফর্মে অনুমোদিত নাও হতে পারে — প্রতিটি প্ল্যাটফর্মে আলাদা করে দেখুন।",
+    rMusicLic:"গানের লাইসেন্স কেনা আছে — ঝুঁকি কম।",
+    aMusicLic:"লাইসেন্সের প্রমাণ (রসিদ/ইমেইল) সংরক্ষণ করুন, প্ল্যাটফর্ম চাইলে দেখাতে পারবেন।",
+    rMusicOther:"গানটি অন্যের অথবা উৎস জানা নেই — কপিরাইট দাবির প্রধান কারণ সাধারণত এটাই।",
+    aMusicOther:"গান বদলে প্ল্যাটফর্মের লাইব্রেরির গান বা নিজের/লাইসেন্স করা গান ব্যবহার করুন।",
+    rMusicUnknown:"গানের উৎস জানানো হয়নি।", aMusicUnknown:"ধাপ ১-এ গানের উৎস জানান।",
+    rClipNo:"অন্য কারো ক্লিপ বা ছবি ব্যবহার করেননি।",
+    rClipYes:"অন্য কারো ক্লিপ বা ছবি ব্যবহার করেছেন।",
+    aClipYes:"অন্যের অংশ যতটা সম্ভব কমান বা নিজের রেকর্ড করা অংশ দিয়ে বদলে দিন।",
+    rClipUnknown:"অন্যের ক্লিপ/ছবি ব্যবহার করেছেন কিনা জানানো হয়নি।",
+    aClipUnknown:"ধাপ ১-এ অন্যের ক্লিপ/ছবি ব্যবহার করেছেন কিনা জানান।",
+    rPermYes:"ব্যবহারের অনুমতি আছে বলে জানিয়েছেন।", aPermYes:"অনুমতির প্রমাণ সংরক্ষণ করুন।",
+    rPermNo:"অন্যের কিছু ব্যবহারে অনুমতি নেই — এটি সরাসরি ঝুঁকি বাড়ায়।",
+    aPermNo:"অনুমতি নিন, অথবা অনুমতি ছাড়া অংশটি সরিয়ে ফেলুন।",
+    rPermNA:"অনুমতির প্রশ্ন প্রযোজ্য নয় — সবকিছু নিজের বলে জানিয়েছেন।",
+    rPermUnknown:"অনুমতি আছে কিনা জানানো হয়নি, অথচ অন্যের কিছু ব্যবহারের কথা এসেছে।",
+    aPermUnknown:"অনুমতি আছে কিনা ধাপ ১-এ জানান।",
+    rRiskyWords:"শিরোনাম/ক্যাপশনে ঝুঁকিপূর্ণ শব্দ পাওয়া গেছে: {x}। এমন শব্দ প্ল্যাটফর্মের নজর টানতে পারে।",
+    aRiskyWords:"ওই শব্দগুলো সরিয়ে নিজের ভাষায় সৎ শিরোনাম লিখুন।",
+    rNoTitle:"শিরোনাম খালি আছে।", aNoTitle:"নিজের ভাষায় একটি পরিষ্কার শিরোনাম লিখুন।",
+    rNoCaption:"ক্যাপশন খালি আছে।", aNoCaption:"ভিডিও সম্পর্কে নিজের ভাষায় দু-এক লাইন ক্যাপশন লিখুন।",
+    aLowFinal:"পোস্টের আগে শেষবার প্রিভিউ দেখে নিন, আর নিজের রেকর্ডিং/লাইসেন্সের প্রমাণ হাতের কাছে রাখুন।",
+    checklistTitle:"{x}-এ নিজে পোস্ট করার ধাপ",
+    tt1:"TikTok অ্যাপ খুলে নিজের অ্যাকাউন্টে যান।", tt2:"একই ভিডিও ফাইলটি আপলোড করুন।",
+    tt3:"কপি করা ক্যাপশনটি পেস্ট করুন।", tt4:"গান ব্যবহার করলে TikTok-এর নিজস্ব লাইব্রেরি থেকে বাছুন।",
+    tt5:"প্রাইভেসি সেটিং দেখে, তারপর নিজে পোস্ট করুন।",
+    yt1:"YouTube অ্যাপ বা YouTube Studio খুলুন।", yt2:"একই ভিডিও ফাইলটি আপলোড করুন।",
+    yt3:"শিরোনাম ও বর্ণনায় কপি করা লেখা বসান।", yt4:"দর্শক (audience) ও দৃশ্যমানতা (visibility) ঠিক করুন।",
+    yt5:"Studio-র কপিরাইট চেক শেষ হওয়া পর্যন্ত অপেক্ষা করে, ফলাফল দেখে পাবলিশ করুন।",
+    fb1:"Facebook অ্যাপে নিজের প্রোফাইল বা Page-এ যান।", fb2:"একই ভিডিও ফাইলটি আপলোড করুন।",
+    fb3:"কপি করা ক্যাপশনটি পেস্ট করুন।", fb4:"গান থাকলে Facebook-এর অনুমোদিত লাইব্রেরি কিনা দেখুন।",
+    fb5:"প্রিভিউ দেখে নিজে পোস্ট করুন।",
+    green:"সবুজ (Green)", purple:"বেগুনি (Purple)", orange:"কমলা (Orange)", black:"কালো (Black)",
+    manualOnly:"শুধু ম্যানুয়াল পোস্ট — অটো-পোস্ট নয়",
+    manualOnlyNote:"মনে রাখুন: এটি শুধু ম্যানুয়াল পোস্ট — Instagram-এ অটো-পোস্ট বা লগইন এখান থেকে হয় না।",
+    ig1:"Instagram অ্যাপ খুলে নিজের অ্যাকাউন্টে যান।", ig2:"+ চাপ দিয়ে Reel বা পোস্ট তৈরি শুরু করুন।",
+    ig3:"একই ভিডিও ফাইলটি বেছে নিন।", ig4:"কপি করা ক্যাপশন ও হ্যাশট্যাগ পেস্ট করুন।",
+    ig5:"কভার ছবি আর অডিও ঠিক আছে কিনা দেখুন — নিজের বা অনুমোদিত অডিও ব্যবহার করুন।",
+    ig6:"সব ঠিক থাকলে নিজে Share চাপ দিয়ে পোস্ট করুন।"
+  },
+  en: {
+    banner:"<strong>Prototype — not the live site.</strong> This is a separate prototype for testing. Real platform login / auto-post is not built yet.",
+    settings:"Settings", language:"Language", notification:"Notification", on:"ON", off:"OFF",
+    theme:"Theme", blue:"Blue", email:"Email", developer:"Developer", version:"Version",
+    saveSettings:"Save Settings", privacy:"Privacy", terms:"Terms",
+    settingsSaved:"Settings saved.",
+    navHome:"Home", navHistory:"History", navUpload:"Upload", bottomNav:"Bottom menu",
+    lede:"Before posting, choose your video, understand the risk from your own answers, then prepare your post — step by step.",
+    honesty:"<strong>Honest note:</strong> This prototype does not check any real copyright database, and login or auto-post to TikTok / YouTube / Facebook / Instagram is not built yet. The risk check only gives a <b>helper estimate</b> from your answers and text — it is not a legal guarantee. Real posting will come after API approval.",
+    stepsNav:"Steps", nav1:"Choose video", nav1s:"Step 1", nav2:"Risk check", nav2s:"Step 2", nav3:"Prepare post", nav3s:"Step 3",
+    s1title:"Step 1: Video & details", s1sub:"Choose a video from your device. The preview and the file's real details will appear here.",
+    chooseVideo:"Choose a video", chooseVideoSmall:"Pick a video from your device",
+    privacyNote:"The video is not uploaded anywhere — it stays on your device and only previews on this page.",
+    fileName:"File name", fileSize:"Size", fileType:"Type", duration:"Duration", resolution:"Resolution",
+    removeVideo:"Remove video",
+    titleLabel:"Title", titlePh:"Example: My morning walk in Sylhet",
+    captionLabel:"Caption", captionPh:"Write about the video in your own words…", hashtagsLabel:"Hashtags",
+    declarationTitle:"Your declaration", declarationSub:"Answer honestly — the risk check stands on these answers",
+    q1:"1. Did you record this video yourself?", q1yes:"Yes, I recorded it", q1no:"No, someone else's / downloaded",
+    q2:"2. Where does the music in the video come from?", q2own:"My own music / no music", q2lib:"From the platform's library", q2lic:"I bought a licence", q2other:"Someone else's music / I don't know",
+    q3:"3. Did you use anyone else's clip or photo?", yes:"Yes", no:"No",
+    q4:"4. If you used something of someone else's, do you have permission?", q4yes:"Yes, I have permission", q4no:"No, I don't have permission", q4na:"Not applicable (everything is mine)",
+    saveDraft:"Save draft", reset:"Start over",
+    s2title:"Step 2: Risk check", s2sub:"You will get a risk estimate with reasons, based on your declaration and your title/caption text. No fake percentages and no database match will be shown.",
+    notChecked:"Not checked yet", notCheckedSub:"Fill in the details above, then tap the button below.",
+    checkBtn:"Check risk",
+    disclaimer:"Remember: this is only a helper estimate, not a legal guarantee. The final decision is made by each platform's own system.",
+    s3title:"Step 3: Prepare to post",
+    s3sub:"Choose where you will post. Here you get a copy-ready caption and a checklist to post it yourself. <b>Real login / auto-post is not built yet</b> — it will come after API approval, so there is no fake post button here.",
+    chooseYourself:"Choose it yourself", copyCaptionTitle:"Copy-ready caption",
+    copyEmpty:"Write a title, caption and hashtags and the arranged text will appear here.",
+    copyBtn:"Copy caption",
+    noPlatform:"No platform chosen yet. Choose TikTok, YouTube, Facebook or Instagram above and the steps to post there yourself will appear here.",
+    savedTitle:"Drafts & History", savedSub:"Drafts and check summaries are saved only in this browser — they do not go to any server.",
+    draftsTitle:"Drafts", draftEmpty:"No drafts yet. Write details in Step 1 and tap “Save draft” and it will stay here.",
+    historyTitle:"Check history", historyEmpty:"No check history yet. Run a risk check and its summary will be stored here.",
+    clearHistory:"Clear history",
+    unknown:"Unknown", reading:"Reading…", couldNotRead:"Could not read",
+    hour:"hours", minute:"minutes", second:"seconds", chars:"characters",
+    copyNoText:"There is no text to copy yet — write a title or caption first.",
+    copiedMsg:"Copied. Now go to the platform app and paste it.",
+    copyFail:"Could not copy — please select the text and copy it yourself.",
+    draftOpened:"Draft opened. You will need to choose the video file again (files are not saved).",
+    draftSaved:"Draft saved — only in this browser. You will find it below in “Drafts & History”.",
+    resetMsg:"Started over. Your saved drafts and history are unchanged.",
+    untitledDraft:"(Draft without a title)", untitled:"(No title)", open:"Open", del:"Delete",
+    noVideoChosen:"No video chosen",
+    riskLow:"Risk: Low", riskMid:"Risk: Medium", riskHigh:"Risk: High",
+    riskIntro:"This estimate comes only from your declaration and text — it was not matched against any database, so there is no percentage either.",
+    upTitle:"What raised the risk", downTitle:"What lowered the risk", actionsTitle:"What to do now to lower the risk",
+    rNoVideo:"No video has been chosen yet, so the file details could not be checked.",
+    aNoVideo:"In Step 1, choose the video from your device and watch the preview.",
+    rVideoChosen:"A video is chosen and visible in the preview: {x}",
+    rOwnYes:"You recorded the video yourself — this lowers the risk.",
+    rOwnNo:"The video is not your own recording (someone else's / downloaded) — this is the biggest risk.",
+    aOwnNo:"Use a video you recorded yourself if possible; if it is someone else's, do not post without written permission.",
+    rOwnUnknown:"You have not said whether the video is your own.", aOwnUnknown:"In Step 1, answer whether you recorded it yourself.",
+    rMusicOwn:"The music is your own or there is no music — low risk.",
+    rMusicLib:"You are using music from the platform's library.",
+    aMusicLib:"Remember: one platform's library music may not be allowed on another platform — check each platform separately.",
+    rMusicLic:"You bought a licence for the music — low risk.",
+    aMusicLic:"Keep proof of the licence (receipt/email) so you can show it if the platform asks.",
+    rMusicOther:"The music is someone else's or its source is unknown — this is usually the main cause of copyright claims.",
+    aMusicOther:"Replace the music with platform library music or your own/licensed music.",
+    rMusicUnknown:"You have not said where the music comes from.", aMusicUnknown:"In Step 1, say where the music comes from.",
+    rClipNo:"You did not use anyone else's clip or photo.",
+    rClipYes:"You used someone else's clip or photo.",
+    aClipYes:"Reduce the other person's part as much as possible, or replace it with your own recording.",
+    rClipUnknown:"You have not said whether you used anyone else's clip/photo.",
+    aClipUnknown:"In Step 1, say whether you used anyone else's clip/photo.",
+    rPermYes:"You said you have permission to use it.", aPermYes:"Keep proof of the permission.",
+    rPermNo:"You have no permission for using someone else's material — this directly raises the risk.",
+    aPermNo:"Get permission, or remove the part you have no permission for.",
+    rPermNA:"The permission question does not apply — you said everything is yours.",
+    rPermUnknown:"You have not said whether you have permission, even though using someone else's material came up.",
+    aPermUnknown:"In Step 1, say whether you have permission.",
+    rRiskyWords:"Risky words were found in the title/caption: {x}. Such words can attract the platform's attention.",
+    aRiskyWords:"Remove those words and write an honest title in your own words.",
+    rNoTitle:"The title is empty.", aNoTitle:"Write a clear title in your own words.",
+    rNoCaption:"The caption is empty.", aNoCaption:"Write a line or two about the video in your own words.",
+    aLowFinal:"Watch the preview one last time before posting, and keep proof of your recording/licence within reach.",
+    checklistTitle:"Steps to post on {x} yourself",
+    tt1:"Open the TikTok app and go to your account.", tt2:"Upload the same video file.",
+    tt3:"Paste the copied caption.", tt4:"If you use music, choose it from TikTok's own library.",
+    tt5:"Check the privacy setting, then post it yourself.",
+    yt1:"Open the YouTube app or YouTube Studio.", yt2:"Upload the same video file.",
+    yt3:"Put the copied text in the title and description.", yt4:"Set the audience and visibility.",
+    yt5:"Wait for Studio's copyright check to finish, look at the result, then publish.",
+    fb1:"Go to your profile or Page in the Facebook app.", fb2:"Upload the same video file.",
+    fb3:"Paste the copied caption.", fb4:"If there is music, check it is from Facebook's approved library.",
+    fb5:"Watch the preview, then post it yourself.",
+    green:"Green", purple:"Purple", orange:"Orange", black:"Black",
+    manualOnly:"Manual post only — no auto post",
+    manualOnlyNote:"Remember: this is manual post only — there is no auto post or login to Instagram from here.",
+    ig1:"Open the Instagram app and go to your account.", ig2:"Tap + and start creating a Reel or post.",
+    ig3:"Choose the same video file.", ig4:"Paste the copied caption and hashtags.",
+    ig5:"Check the cover image and audio — use your own or allowed audio.",
+    ig6:"When everything looks right, tap Share yourself to post."
+  },
+  hi: {
+    banner:"<strong>Prototype — यह लाइव साइट नहीं है।</strong> यह परीक्षण के लिए अलग प्रोटोटाइप है। असली प्लेटफ़ॉर्म लॉगिन / ऑटो-पोस्ट अभी नहीं बना है।",
+    settings:"सेटिंग्स", language:"भाषा", notification:"नोटिफ़िकेशन", on:"चालू (ON)", off:"बंद (OFF)",
+    theme:"थीम", blue:"नीला (Blue)", email:"ईमेल", developer:"डेवलपर", version:"वर्ज़न",
+    saveSettings:"सेटिंग्स सेव करें", privacy:"गोपनीयता नीति (Privacy)", terms:"शर्तें (Terms)",
+    settingsSaved:"सेटिंग्स सेव हो गईं।",
+    navHome:"होम", navHistory:"इतिहास", navUpload:"अपलोड", bottomNav:"नीचे का मेनू",
+    lede:"पोस्ट करने से पहले वीडियो चुनें, अपने जवाबों से जोखिम समझें, फिर पोस्ट की तैयारी करें — कदम दर कदम।",
+    honesty:"<strong>सच्ची बात:</strong> इस प्रोटोटाइप में कोई असली कॉपीराइट डेटाबेस चेक नहीं होता, और TikTok / YouTube / Facebook / Instagram पर लॉगिन या ऑटो-पोस्ट भी अभी नहीं बना है। जोखिम चेक आपके जवाबों और लिखे हुए पाठ से केवल एक <b>सहायक अनुमान</b> देता है — यह कानूनी गारंटी नहीं है। असली पोस्टिंग API अनुमोदन के बाद आएगी।",
+    stepsNav:"चरण", nav1:"वीडियो चुनें", nav1s:"चरण 1", nav2:"जोखिम चेक", nav2s:"चरण 2", nav3:"पोस्ट तैयारी", nav3s:"चरण 3",
+    s1title:"चरण 1: वीडियो और जानकारी", s1sub:"अपने डिवाइस से वीडियो चुनें। प्रीव्यू और फ़ाइल की असली जानकारी यहीं दिखेगी।",
+    chooseVideo:"वीडियो चुनें", chooseVideoSmall:"अपने डिवाइस से एक वीडियो चुनें",
+    privacyNote:"वीडियो कहीं अपलोड नहीं होता — यह आपके डिवाइस पर ही रहता है, सिर्फ़ इस पेज पर प्रीव्यू दिखता है।",
+    fileName:"फ़ाइल का नाम", fileSize:"आकार", fileType:"प्रकार", duration:"अवधि", resolution:"रिज़ॉल्यूशन",
+    removeVideo:"वीडियो हटाएँ",
+    titleLabel:"शीर्षक", titlePh:"जैसे: सिलहट में मेरी सुबह की सैर",
+    captionLabel:"कैप्शन", captionPh:"वीडियो के बारे में अपने शब्दों में लिखें…", hashtagsLabel:"हैशटैग",
+    declarationTitle:"आपकी घोषणा", declarationSub:"सच्चा जवाब दें, जोखिम चेक इन्हीं जवाबों पर आधारित है",
+    q1:"1. क्या यह वीडियो आपने खुद रिकॉर्ड किया है?", q1yes:"हाँ, खुद रिकॉर्ड किया है", q1no:"नहीं, किसी और का / डाउनलोड किया हुआ",
+    q2:"2. वीडियो में गाने / संगीत का स्रोत क्या है?", q2own:"अपना गाना / कोई गाना नहीं", q2lib:"प्लेटफ़ॉर्म की लाइब्रेरी से", q2lic:"लाइसेंस खरीदा हुआ है", q2other:"किसी और का गाना / पता नहीं",
+    q3:"3. क्या आपने किसी और की क्लिप या तस्वीर इस्तेमाल की है?", yes:"हाँ", no:"नहीं",
+    q4:"4. अगर किसी और की कोई चीज़ इस्तेमाल की है, तो क्या अनुमति है?", q4yes:"हाँ, अनुमति है", q4no:"नहीं, अनुमति नहीं है", q4na:"लागू नहीं (सब अपना है)",
+    saveDraft:"ड्राफ़्ट सेव करें", reset:"फिर से शुरू करें",
+    s2title:"चरण 2: जोखिम चेक", s2sub:"आपकी घोषणा और शीर्षक/कैप्शन के पाठ के आधार पर कारण सहित जोखिम का अनुमान मिलेगा। कोई झूठा प्रतिशत या डेटाबेस मिलान नहीं दिखाया जाएगा।",
+    notChecked:"अभी चेक नहीं हुआ", notCheckedSub:"ऊपर की जानकारी भरकर नीचे के बटन पर दबाएँ।",
+    checkBtn:"जोखिम चेक करें",
+    disclaimer:"याद रखें: यह केवल एक सहायक अनुमान है, कानूनी गारंटी नहीं। अंतिम निर्णय हर प्लेटफ़ॉर्म का अपना सिस्टम लेता है।",
+    s3title:"चरण 3: पोस्ट की तैयारी",
+    s3sub:"कहाँ पोस्ट करेंगे, खुद चुनें। कैप्शन कॉपी करके खुद पोस्ट करने की चेकलिस्ट यहाँ मिलेगी। <b>असली लॉगिन / ऑटो-पोस्ट अभी नहीं बना है</b> — वह API अनुमोदन के बाद आएगा, इसलिए यहाँ कोई झूठा पोस्ट बटन नहीं है।",
+    chooseYourself:"खुद चुनें", copyCaptionTitle:"कॉपी करने लायक कैप्शन",
+    copyEmpty:"शीर्षक, कैप्शन और हैशटैग लिखते ही यहाँ सजा हुआ पाठ तैयार होगा।",
+    copyBtn:"कैप्शन कॉपी करें",
+    noPlatform:"अभी कोई प्लेटफ़ॉर्म नहीं चुना गया। ऊपर TikTok, YouTube, Facebook या Instagram चुनें, तो उस प्लेटफ़ॉर्म पर खुद पोस्ट करने के चरण यहाँ आएँगे।",
+    savedTitle:"ड्राफ़्ट और इतिहास", savedSub:"ड्राफ़्ट और चेक का सारांश सिर्फ़ इसी ब्राउज़र में सेव रहता है — किसी सर्वर पर नहीं जाता।",
+    draftsTitle:"ड्राफ़्ट", draftEmpty:"कोई ड्राफ़्ट नहीं है। चरण 1 में जानकारी लिखकर “ड्राफ़्ट सेव करें” दबाएँ, तो यहाँ रहेगा।",
+    historyTitle:"चेक का इतिहास", historyEmpty:"चेक का कोई इतिहास नहीं है। जोखिम चेक करते ही उसका सारांश यहाँ जमा होगा।",
+    clearHistory:"इतिहास मिटाएँ",
+    unknown:"पता नहीं चला", reading:"पढ़ा जा रहा है…", couldNotRead:"पढ़ा नहीं जा सका",
+    hour:"घंटे", minute:"मिनट", second:"सेकंड", chars:"अक्षर",
+    copyNoText:"कॉपी करने लायक पाठ अभी नहीं है — पहले शीर्षक या कैप्शन लिखें।",
+    copiedMsg:"कॉपी हो गया। अब प्लेटफ़ॉर्म के ऐप में जाकर पेस्ट करें।",
+    copyFail:"कॉपी नहीं हो सका — पाठ खुद चुनकर कॉपी करें।",
+    draftOpened:"ड्राफ़्ट खुल गया। वीडियो फ़ाइल फिर से चुननी होगी (फ़ाइल सेव नहीं रहती)।",
+    draftSaved:"ड्राफ़्ट सेव हो गया — सिर्फ़ इसी ब्राउज़र में। नीचे “ड्राफ़्ट और इतिहास” भाग में मिलेगा।",
+    resetMsg:"फिर से शुरू हो गया। सेव किए ड्राफ़्ट और इतिहास पहले जैसे ही हैं।",
+    untitledDraft:"(बिना शीर्षक का ड्राफ़्ट)", untitled:"(बिना शीर्षक)", open:"खोलें", del:"मिटाएँ",
+    noVideoChosen:"वीडियो नहीं चुना गया",
+    riskLow:"जोखिम: कम", riskMid:"जोखिम: मध्यम", riskHigh:"जोखिम: ज़्यादा",
+    riskIntro:"यह अनुमान सिर्फ़ आपकी घोषणा और पाठ से आया है — किसी डेटाबेस से मिलाकर नहीं देखा गया, इसलिए कोई प्रतिशत भी नहीं है।",
+    upTitle:"जिससे जोखिम बढ़ा", downTitle:"जिससे जोखिम घटा", actionsTitle:"जोखिम घटाने के लिए अब क्या करें",
+    rNoVideo:"अभी कोई वीडियो नहीं चुना गया, इसलिए फ़ाइल की जानकारी जाँची नहीं जा सकी।",
+    aNoVideo:"चरण 1 में अपने डिवाइस से वीडियो चुनकर प्रीव्यू देख लें।",
+    rVideoChosen:"वीडियो चुना गया है और प्रीव्यू में दिख रहा है: {x}",
+    rOwnYes:"वीडियो आपने खुद रिकॉर्ड किया है — इससे जोखिम घटता है।",
+    rOwnNo:"वीडियो आपका खुद का रिकॉर्ड किया नहीं है (किसी और का / डाउनलोड किया हुआ) — यह सबसे बड़ा जोखिम है।",
+    aOwnNo:"हो सके तो खुद रिकॉर्ड किया वीडियो इस्तेमाल करें; किसी और का वीडियो हो तो लिखित अनुमति के बिना पोस्ट न करें।",
+    rOwnUnknown:"वीडियो आपका अपना है या नहीं, यह नहीं बताया गया।", aOwnUnknown:"चरण 1 में “खुद रिकॉर्ड किया है या नहीं” प्रश्न का जवाब दें।",
+    rMusicOwn:"गाना अपना है या कोई गाना नहीं है — जोखिम कम।",
+    rMusicLib:"आप प्लेटफ़ॉर्म की लाइब्रेरी का गाना इस्तेमाल कर रहे हैं।",
+    aMusicLib:"याद रखें: एक प्लेटफ़ॉर्म की लाइब्रेरी का गाना दूसरे प्लेटफ़ॉर्म पर मान्य न भी हो — हर प्लेटफ़ॉर्म पर अलग से देखें।",
+    rMusicLic:"गाने का लाइसेंस खरीदा हुआ है — जोखिम कम।",
+    aMusicLic:"लाइसेंस का प्रमाण (रसीद/ईमेल) संभालकर रखें, प्लेटफ़ॉर्म माँगे तो दिखा सकेंगे।",
+    rMusicOther:"गाना किसी और का है या स्रोत पता नहीं — कॉपीराइट दावे की मुख्य वजह आमतौर पर यही होती है।",
+    aMusicOther:"गाना बदलकर प्लेटफ़ॉर्म की लाइब्रेरी का गाना या अपना/लाइसेंस वाला गाना इस्तेमाल करें।",
+    rMusicUnknown:"गाने का स्रोत नहीं बताया गया।", aMusicUnknown:"चरण 1 में गाने का स्रोत बताएँ।",
+    rClipNo:"आपने किसी और की क्लिप या तस्वीर इस्तेमाल नहीं की।",
+    rClipYes:"आपने किसी और की क्लिप या तस्वीर इस्तेमाल की है।",
+    aClipYes:"दूसरे का हिस्सा जितना हो सके कम करें या अपने रिकॉर्ड किए हिस्से से बदल दें।",
+    rClipUnknown:"किसी और की क्लिप/तस्वीर इस्तेमाल की है या नहीं, यह नहीं बताया गया।",
+    aClipUnknown:"चरण 1 में बताएँ कि किसी और की क्लिप/तस्वीर इस्तेमाल की है या नहीं।",
+    rPermYes:"आपने बताया है कि इस्तेमाल की अनुमति है।", aPermYes:"अनुमति का प्रमाण संभालकर रखें।",
+    rPermNo:"किसी और की चीज़ इस्तेमाल करने की अनुमति नहीं है — इससे जोखिम सीधे बढ़ता है।",
+    aPermNo:"अनुमति लें, या बिना अनुमति वाला हिस्सा हटा दें।",
+    rPermNA:"अनुमति का प्रश्न लागू नहीं — आपने बताया है कि सब अपना है।",
+    rPermUnknown:"अनुमति है या नहीं, यह नहीं बताया गया, जबकि किसी और की चीज़ इस्तेमाल की बात आई है।",
+    aPermUnknown:"अनुमति है या नहीं, चरण 1 में बताएँ।",
+    rRiskyWords:"शीर्षक/कैप्शन में जोखिम भरे शब्द मिले: {x}। ऐसे शब्द प्लेटफ़ॉर्म का ध्यान खींच सकते हैं।",
+    aRiskyWords:"वे शब्द हटाकर अपने शब्दों में सच्चा शीर्षक लिखें।",
+    rNoTitle:"शीर्षक खाली है।", aNoTitle:"अपने शब्दों में एक साफ़ शीर्षक लिखें।",
+    rNoCaption:"कैप्शन खाली है।", aNoCaption:"वीडियो के बारे में अपने शब्दों में दो-एक पंक्ति कैप्शन लिखें।",
+    aLowFinal:"पोस्ट से पहले आख़िरी बार प्रीव्यू देख लें, और अपनी रिकॉर्डिंग/लाइसेंस का प्रमाण पास रखें।",
+    checklistTitle:"{x} पर खुद पोस्ट करने के चरण",
+    tt1:"TikTok ऐप खोलकर अपने अकाउंट में जाएँ।", tt2:"वही वीडियो फ़ाइल अपलोड करें।",
+    tt3:"कॉपी किया कैप्शन पेस्ट करें।", tt4:"गाना इस्तेमाल करें तो TikTok की अपनी लाइब्रेरी से चुनें।",
+    tt5:"प्राइवेसी सेटिंग देखकर, फिर खुद पोस्ट करें।",
+    yt1:"YouTube ऐप या YouTube Studio खोलें।", yt2:"वही वीडियो फ़ाइल अपलोड करें।",
+    yt3:"शीर्षक और विवरण में कॉपी किया पाठ रखें।", yt4:"दर्शक (audience) और दृश्यता (visibility) ठीक करें।",
+    yt5:"Studio का कॉपीराइट चेक ख़त्म होने तक रुककर, परिणाम देखकर पब्लिश करें।",
+    fb1:"Facebook ऐप में अपनी प्रोफ़ाइल या Page पर जाएँ।", fb2:"वही वीडियो फ़ाइल अपलोड करें।",
+    fb3:"कॉपी किया कैप्शन पेस्ट करें।", fb4:"गाना हो तो देखें कि वह Facebook की मान्य लाइब्रेरी का है या नहीं।",
+    fb5:"प्रीव्यू देखकर खुद पोस्ट करें।",
+    green:"हरा (Green)", purple:"बैंगनी (Purple)", orange:"नारंगी (Orange)", black:"काला (Black)",
+    manualOnly:"केवल मैनुअल पोस्ट — ऑटो-पोस्ट नहीं",
+    manualOnlyNote:"याद रखें: यह केवल मैनुअल पोस्ट है — यहाँ से Instagram पर ऑटो-पोस्ट या लॉगिन नहीं होता।",
+    ig1:"Instagram ऐप खोलकर अपने अकाउंट में जाएँ।", ig2:"+ दबाकर Reel या पोस्ट बनाना शुरू करें।",
+    ig3:"वही वीडियो फ़ाइल चुनें।", ig4:"कॉपी किया कैप्शन और हैशटैग पेस्ट करें।",
+    ig5:"कवर तस्वीर और ऑडियो ठीक है या नहीं देखें — अपना या मान्य ऑडियो इस्तेमाल करें।",
+    ig6:"सब ठीक हो तो खुद Share दबाकर पोस्ट करें।"
+  },
+  ar: {
+    banner:"<strong>Prototype — ليس الموقع المباشر.</strong> هذا نموذج منفصل للاختبار. تسجيل الدخول الحقيقي إلى المنصات / النشر التلقائي لم يُبنَ بعد.",
+    settings:"الإعدادات", language:"اللغة", notification:"الإشعارات", on:"مفعّلة (ON)", off:"موقفة (OFF)",
+    theme:"السمة", blue:"أزرق (Blue)", email:"البريد الإلكتروني", developer:"المطوّر", version:"الإصدار",
+    saveSettings:"حفظ الإعدادات", privacy:"الخصوصية (Privacy)", terms:"الشروط (Terms)",
+    settingsSaved:"تم حفظ الإعدادات.",
+    navHome:"الرئيسية", navHistory:"السجل", navUpload:"الرفع", bottomNav:"القائمة السفلية",
+    lede:"قبل النشر، اختر الفيديو، وافهم المخاطر من إجاباتك، ثم جهّز منشورك — خطوة بخطوة.",
+    honesty:"<strong>بصراحة:</strong> هذا النموذج لا يفحص أي قاعدة بيانات حقيقية لحقوق النشر، وتسجيل الدخول أو النشر التلقائي إلى TikTok / YouTube / Facebook / Instagram لم يُبنَ بعد. فحص المخاطر يعطي فقط <b>تقديرًا مساعدًا</b> من إجاباتك ونصك — وهو ليس ضمانًا قانونيًا. النشر الحقيقي سيأتي بعد موافقة API.",
+    stepsNav:"الخطوات", nav1:"اختر الفيديو", nav1s:"الخطوة 1", nav2:"فحص المخاطر", nav2s:"الخطوة 2", nav3:"تجهيز المنشور", nav3s:"الخطوة 3",
+    s1title:"الخطوة 1: الفيديو والتفاصيل", s1sub:"اختر فيديو من جهازك. ستظهر المعاينة وتفاصيل الملف الحقيقية هنا.",
+    chooseVideo:"اختر فيديو", chooseVideoSmall:"اختر فيديو من جهازك",
+    privacyNote:"لا يُرفع الفيديو إلى أي مكان — يبقى على جهازك ويظهر فقط في معاينة هذه الصفحة.",
+    fileName:"اسم الملف", fileSize:"الحجم", fileType:"النوع", duration:"المدة", resolution:"الدقة",
+    removeVideo:"إزالة الفيديو",
+    titleLabel:"العنوان", titlePh:"مثال: نزهتي الصباحية في سيلهيت",
+    captionLabel:"التعليق", captionPh:"اكتب عن الفيديو بكلماتك…", hashtagsLabel:"الوسوم",
+    declarationTitle:"إقرارك", declarationSub:"أجب بصدق — فحص المخاطر يعتمد على هذه الإجابات",
+    q1:"1. هل سجّلت هذا الفيديو بنفسك؟", q1yes:"نعم، سجّلته بنفسي", q1no:"لا، لشخص آخر / تم تنزيله",
+    q2:"2. ما مصدر الأغنية / الموسيقى في الفيديو؟", q2own:"أغنيتي الخاصة / لا توجد أغنية", q2lib:"من مكتبة المنصة", q2lic:"اشتريت ترخيصًا", q2other:"أغنية لشخص آخر / لا أعرف",
+    q3:"3. هل استخدمت مقطعًا أو صورة لشخص آخر؟", yes:"نعم", no:"لا",
+    q4:"4. إذا استخدمت شيئًا لشخص آخر، فهل لديك إذن؟", q4yes:"نعم، لدي إذن", q4no:"لا، ليس لدي إذن", q4na:"لا ينطبق (كل شيء لي)",
+    saveDraft:"حفظ المسودة", reset:"البدء من جديد",
+    s2title:"الخطوة 2: فحص المخاطر", s2sub:"ستحصل على تقدير للمخاطر مع الأسباب، بناءً على إقرارك ونص العنوان/التعليق. لن تظهر أي نسبة مئوية وهمية ولا مطابقة لقاعدة بيانات.",
+    notChecked:"لم يتم الفحص بعد", notCheckedSub:"املأ التفاصيل أعلاه ثم اضغط الزر أدناه.",
+    checkBtn:"افحص المخاطر",
+    disclaimer:"تذكّر: هذا مجرد تقدير مساعد، وليس ضمانًا قانونيًا. القرار النهائي يتخذه نظام كل منصة.",
+    s3title:"الخطوة 3: تجهيز النشر",
+    s3sub:"اختر بنفسك أين ستنشر. هنا تحصل على تعليق جاهز للنسخ وقائمة خطوات للنشر بنفسك. <b>تسجيل الدخول الحقيقي / النشر التلقائي لم يُبنَ بعد</b> — سيأتي بعد موافقة API، لذلك لا يوجد هنا زر نشر وهمي.",
+    chooseYourself:"اختر بنفسك", copyCaptionTitle:"تعليق جاهز للنسخ",
+    copyEmpty:"اكتب العنوان والتعليق والوسوم وسيظهر النص المرتب هنا.",
+    copyBtn:"نسخ التعليق",
+    noPlatform:"لم تختر أي منصة بعد. اختر TikTok أو YouTube أو Facebook أو Instagram أعلاه وستظهر هنا خطوات النشر بنفسك على تلك المنصة.",
+    savedTitle:"المسودات والسجل", savedSub:"تُحفظ المسودات وملخصات الفحص في هذا المتصفح فقط — ولا تذهب إلى أي خادم.",
+    draftsTitle:"المسودات", draftEmpty:"لا توجد مسودات بعد. اكتب التفاصيل في الخطوة 1 واضغط «حفظ المسودة» وستبقى هنا.",
+    historyTitle:"سجل الفحص", historyEmpty:"لا يوجد سجل فحص بعد. قم بفحص المخاطر وسيُحفظ ملخصه هنا.",
+    clearHistory:"مسح السجل",
+    unknown:"غير معروف", reading:"جارٍ القراءة…", couldNotRead:"تعذّرت القراءة",
+    hour:"ساعة", minute:"دقيقة", second:"ثانية", chars:"حرفًا",
+    copyNoText:"لا يوجد نص للنسخ بعد — اكتب عنوانًا أو تعليقًا أولًا.",
+    copiedMsg:"تم النسخ. اذهب الآن إلى تطبيق المنصة والصقه.",
+    copyFail:"تعذّر النسخ — حدّد النص وانسخه بنفسك.",
+    draftOpened:"تم فتح المسودة. ستحتاج إلى اختيار ملف الفيديو مرة أخرى (الملفات لا تُحفظ).",
+    draftSaved:"تم حفظ المسودة — في هذا المتصفح فقط. ستجدها أدناه في قسم «المسودات والسجل».",
+    resetMsg:"بدأت من جديد. مسوداتك وسجلك المحفوظة كما هي.",
+    untitledDraft:"(مسودة بلا عنوان)", untitled:"(بلا عنوان)", open:"فتح", del:"حذف",
+    noVideoChosen:"لم يُختر فيديو",
+    riskLow:"المخاطر: منخفضة", riskMid:"المخاطر: متوسطة", riskHigh:"المخاطر: عالية",
+    riskIntro:"هذا التقدير جاء فقط من إقرارك ونصك — ولم يُطابَق مع أي قاعدة بيانات، لذلك لا توجد نسبة مئوية أيضًا.",
+    upTitle:"ما رفع المخاطر", downTitle:"ما خفّض المخاطر", actionsTitle:"ما تفعله الآن لخفض المخاطر",
+    rNoVideo:"لم يُختر أي فيديو بعد، لذلك تعذّر التحقق من تفاصيل الملف.",
+    aNoVideo:"في الخطوة 1، اختر الفيديو من جهازك وشاهد المعاينة.",
+    rVideoChosen:"تم اختيار فيديو ويظهر في المعاينة: {x}",
+    rOwnYes:"سجّلت الفيديو بنفسك — هذا يخفّض المخاطر.",
+    rOwnNo:"الفيديو ليس من تسجيلك (لشخص آخر / تم تنزيله) — هذه أكبر المخاطر.",
+    aOwnNo:"استخدم فيديو سجّلته بنفسك إن أمكن؛ وإذا كان لشخص آخر فلا تنشره دون إذن مكتوب.",
+    rOwnUnknown:"لم تذكر ما إذا كان الفيديو لك.", aOwnUnknown:"في الخطوة 1، أجب عما إذا كنت سجّلته بنفسك.",
+    rMusicOwn:"الأغنية لك أو لا توجد أغنية — مخاطر منخفضة.",
+    rMusicLib:"أنت تستخدم أغنية من مكتبة المنصة.",
+    aMusicLib:"تذكّر: أغنية مكتبة منصة ما قد لا تكون مسموحة على منصة أخرى — تحقق من كل منصة على حدة.",
+    rMusicLic:"اشتريت ترخيصًا للأغنية — مخاطر منخفضة.",
+    aMusicLic:"احتفظ بدليل الترخيص (إيصال/بريد) لتعرضه إذا طلبته المنصة.",
+    rMusicOther:"الأغنية لشخص آخر أو مصدرها غير معروف — هذا عادة السبب الرئيسي لمطالبات حقوق النشر.",
+    aMusicOther:"استبدل الأغنية بأغنية من مكتبة المنصة أو أغنيتك الخاصة/المرخّصة.",
+    rMusicUnknown:"لم تذكر مصدر الأغنية.", aMusicUnknown:"في الخطوة 1، اذكر مصدر الأغنية.",
+    rClipNo:"لم تستخدم مقطعًا أو صورة لشخص آخر.",
+    rClipYes:"استخدمت مقطعًا أو صورة لشخص آخر.",
+    aClipYes:"قلّل جزء الشخص الآخر قدر الإمكان أو استبدله بتسجيلك الخاص.",
+    rClipUnknown:"لم تذكر ما إذا كنت استخدمت مقطعًا/صورة لشخص آخر.",
+    aClipUnknown:"في الخطوة 1، اذكر ما إذا كنت استخدمت مقطعًا/صورة لشخص آخر.",
+    rPermYes:"ذكرت أن لديك إذنًا بالاستخدام.", aPermYes:"احتفظ بدليل الإذن.",
+    rPermNo:"ليس لديك إذن لاستخدام شيء لشخص آخر — هذا يرفع المخاطر مباشرة.",
+    aPermNo:"احصل على إذن، أو أزل الجزء الذي لا إذن لك به.",
+    rPermNA:"سؤال الإذن لا ينطبق — ذكرت أن كل شيء لك.",
+    rPermUnknown:"لم تذكر ما إذا كان لديك إذن، رغم ورود استخدام شيء لشخص آخر.",
+    aPermUnknown:"في الخطوة 1، اذكر ما إذا كان لديك إذن.",
+    rRiskyWords:"وُجدت كلمات خطرة في العنوان/التعليق: {x}. مثل هذه الكلمات قد تلفت انتباه المنصة.",
+    aRiskyWords:"أزل تلك الكلمات واكتب عنوانًا صادقًا بكلماتك.",
+    rNoTitle:"العنوان فارغ.", aNoTitle:"اكتب عنوانًا واضحًا بكلماتك.",
+    rNoCaption:"التعليق فارغ.", aNoCaption:"اكتب سطرًا أو سطرين عن الفيديو بكلماتك.",
+    aLowFinal:"شاهد المعاينة مرة أخيرة قبل النشر، واحتفظ بدليل تسجيلك/ترخيصك في متناول يدك.",
+    checklistTitle:"خطوات النشر على {x} بنفسك",
+    tt1:"افتح تطبيق TikTok واذهب إلى حسابك.", tt2:"ارفع ملف الفيديو نفسه.",
+    tt3:"الصق التعليق المنسوخ.", tt4:"إذا استخدمت أغنية فاخترها من مكتبة TikTok نفسها.",
+    tt5:"تحقق من إعداد الخصوصية، ثم انشر بنفسك.",
+    yt1:"افتح تطبيق YouTube أو YouTube Studio.", yt2:"ارفع ملف الفيديو نفسه.",
+    yt3:"ضع النص المنسوخ في العنوان والوصف.", yt4:"اضبط الجمهور (audience) والظهور (visibility).",
+    yt5:"انتظر انتهاء فحص حقوق النشر في Studio، وانظر إلى النتيجة، ثم انشر.",
+    fb1:"اذهب إلى ملفك الشخصي أو صفحتك في تطبيق Facebook.", fb2:"ارفع ملف الفيديو نفسه.",
+    fb3:"الصق التعليق المنسوخ.", fb4:"إذا كانت هناك أغنية فتحقق أنها من مكتبة Facebook المعتمدة.",
+    fb5:"شاهد المعاينة ثم انشر بنفسك.",
+    green:"أخضر (Green)", purple:"بنفسجي (Purple)", orange:"برتقالي (Orange)", black:"أسود (Black)",
+    manualOnly:"نشر يدوي فقط — لا نشر تلقائي",
+    manualOnlyNote:"تذكّر: هذا نشر يدوي فقط — لا يوجد نشر تلقائي أو تسجيل دخول إلى Instagram من هنا.",
+    ig1:"افتح تطبيق Instagram واذهب إلى حسابك.", ig2:"اضغط + وابدأ إنشاء Reel أو منشور.",
+    ig3:"اختر ملف الفيديو نفسه.", ig4:"الصق التعليق والوسوم المنسوخة.",
+    ig5:"تحقق من صورة الغلاف والصوت — استخدم صوتك الخاص أو صوتًا مسموحًا.",
+    ig6:"عندما يكون كل شيء صحيحًا، اضغط Share بنفسك للنشر."
+  },
+  ur: {
+    banner:"<strong>Prototype — یہ لائیو سائٹ نہیں ہے۔</strong> یہ جانچ کے لیے الگ پروٹوٹائپ ہے۔ اصل پلیٹ فارم لاگ اِن / آٹو پوسٹ ابھی نہیں بنی۔",
+    settings:"ترتیبات", language:"زبان", notification:"اطلاعات", on:"آن (ON)", off:"آف (OFF)",
+    theme:"تھیم", blue:"نیلا (Blue)", email:"ای میل", developer:"ڈویلپر", version:"ورژن",
+    saveSettings:"ترتیبات محفوظ کریں", privacy:"رازداری (Privacy)", terms:"شرائط (Terms)",
+    settingsSaved:"ترتیبات محفوظ ہو گئیں۔",
+    navHome:"ہوم", navHistory:"تاریخ", navUpload:"اپلوڈ", bottomNav:"نیچے کا مینو",
+    lede:"پوسٹ کرنے سے پہلے ویڈیو چنیں، اپنے جوابات سے خطرہ سمجھیں، پھر پوسٹ کی تیاری کریں — قدم بہ قدم۔",
+    honesty:"<strong>سچی بات:</strong> اس پروٹوٹائپ میں کوئی اصل کاپی رائٹ ڈیٹا بیس چیک نہیں ہوتی، اور TikTok / YouTube / Facebook / Instagram پر لاگ اِن یا آٹو پوسٹ بھی ابھی نہیں بنی۔ خطرے کی جانچ آپ کے جوابات اور لکھے متن سے صرف ایک <b>مددگار اندازہ</b> دیتی ہے — یہ قانونی ضمانت نہیں۔ اصل پوسٹنگ API منظوری کے بعد آئے گی۔",
+    stepsNav:"مراحل", nav1:"ویڈیو چنیں", nav1s:"مرحلہ 1", nav2:"خطرے کی جانچ", nav2s:"مرحلہ 2", nav3:"پوسٹ کی تیاری", nav3s:"مرحلہ 3",
+    s1title:"مرحلہ 1: ویڈیو اور تفصیلات", s1sub:"اپنے آلے سے ویڈیو چنیں۔ پیش منظر اور فائل کی اصل تفصیلات یہیں نظر آئیں گی۔",
+    chooseVideo:"ویڈیو چنیں", chooseVideoSmall:"اپنے آلے سے ایک ویڈیو چنیں",
+    privacyNote:"ویڈیو کہیں اپ لوڈ نہیں ہوتی — یہ آپ کے آلے پر ہی رہتی ہے، صرف اس صفحے پر پیش منظر دکھاتی ہے۔",
+    fileName:"فائل کا نام", fileSize:"سائز", fileType:"قسم", duration:"دورانیہ", resolution:"ریزولوشن",
+    removeVideo:"ویڈیو ہٹائیں",
+    titleLabel:"عنوان", titlePh:"مثلاً: سلہٹ میں میری صبح کی سیر",
+    captionLabel:"کیپشن", captionPh:"ویڈیو کے بارے میں اپنے الفاظ میں لکھیں…", hashtagsLabel:"ہیش ٹیگز",
+    declarationTitle:"آپ کا اعلان", declarationSub:"سچا جواب دیں، خطرے کی جانچ انہی جوابات پر مبنی ہے",
+    q1:"1. کیا یہ ویڈیو آپ نے خود ریکارڈ کی ہے؟", q1yes:"ہاں، خود ریکارڈ کی ہے", q1no:"نہیں، کسی اور کی / ڈاؤن لوڈ کی ہوئی",
+    q2:"2. ویڈیو میں گانے / موسیقی کا ذریعہ کیا ہے؟", q2own:"اپنا گانا / کوئی گانا نہیں", q2lib:"پلیٹ فارم کی لائبریری سے", q2lic:"لائسنس خریدا ہوا ہے", q2other:"کسی اور کا گانا / معلوم نہیں",
+    q3:"3. کیا آپ نے کسی اور کی کلپ یا تصویر استعمال کی ہے؟", yes:"ہاں", no:"نہیں",
+    q4:"4. اگر کسی اور کی کوئی چیز استعمال کی ہے تو کیا اجازت ہے؟", q4yes:"ہاں، اجازت ہے", q4no:"نہیں، اجازت نہیں ہے", q4na:"لاگو نہیں (سب اپنا ہے)",
+    saveDraft:"مسودہ محفوظ کریں", reset:"نئے سرے سے شروع کریں",
+    s2title:"مرحلہ 2: خطرے کی جانچ", s2sub:"آپ کے اعلان اور عنوان/کیپشن کے متن کی بنیاد پر وجوہات سمیت خطرے کا اندازہ ملے گا۔ کوئی جعلی فیصد یا ڈیٹا بیس میل نہیں دکھایا جائے گا۔",
+    notChecked:"ابھی جانچ نہیں ہوئی", notCheckedSub:"اوپر کی تفصیلات دے کر نیچے کے بٹن پر دبائیں۔",
+    checkBtn:"خطرہ جانچیں",
+    disclaimer:"یاد رکھیں: یہ صرف ایک مددگار اندازہ ہے، قانونی ضمانت نہیں۔ حتمی فیصلہ ہر پلیٹ فارم کا اپنا نظام کرتا ہے۔",
+    s3title:"مرحلہ 3: پوسٹ کی تیاری",
+    s3sub:"کہاں پوسٹ کریں گے، خود چنیں۔ کیپشن کاپی کر کے خود پوسٹ کرنے کی چیک لسٹ یہاں ملے گی۔ <b>اصل لاگ اِن / آٹو پوسٹ ابھی نہیں بنی</b> — وہ API منظوری کے بعد آئے گی، اس لیے یہاں کوئی جعلی پوسٹ بٹن نہیں ہے۔",
+    chooseYourself:"خود چنیں", copyCaptionTitle:"کاپی کرنے کے قابل کیپشن",
+    copyEmpty:"عنوان، کیپشن اور ہیش ٹیگز لکھتے ہی یہاں مرتب متن تیار ہوگا۔",
+    copyBtn:"کیپشن کاپی کریں",
+    noPlatform:"ابھی کوئی پلیٹ فارم نہیں چنا گیا۔ اوپر TikTok، YouTube، Facebook یا Instagram چنیں تو اس پلیٹ فارم پر خود پوسٹ کرنے کے مراحل یہاں آئیں گے۔",
+    savedTitle:"مسودے اور تاریخ", savedSub:"مسودے اور جانچ کا خلاصہ صرف اسی براؤزر میں محفوظ رہتا ہے — کسی سرور پر نہیں جاتا۔",
+    draftsTitle:"مسودے", draftEmpty:"کوئی مسودہ نہیں ہے۔ مرحلہ 1 میں تفصیلات لکھ کر «مسودہ محفوظ کریں» دبائیں تو یہاں رہے گا۔",
+    historyTitle:"جانچ کی تاریخ", historyEmpty:"جانچ کی کوئی تاریخ نہیں ہے۔ خطرہ جانچتے ہی اس کا خلاصہ یہاں جمع ہوگا۔",
+    clearHistory:"تاریخ مٹائیں",
+    unknown:"معلوم نہیں ہوا", reading:"پڑھا جا رہا ہے…", couldNotRead:"پڑھا نہیں جا سکا",
+    hour:"گھنٹے", minute:"منٹ", second:"سیکنڈ", chars:"حروف",
+    copyNoText:"کاپی کرنے کے قابل متن ابھی نہیں ہے — پہلے عنوان یا کیپشن لکھیں۔",
+    copiedMsg:"کاپی ہو گیا۔ اب پلیٹ فارم کی ایپ میں جا کر پیسٹ کریں۔",
+    copyFail:"کاپی نہیں ہو سکا — متن خود منتخب کر کے کاپی کریں۔",
+    draftOpened:"مسودہ کھل گیا۔ ویڈیو فائل دوبارہ چننی ہوگی (فائل محفوظ نہیں رہتی)۔",
+    draftSaved:"مسودہ محفوظ ہو گیا — صرف اسی براؤزر میں۔ نیچے «مسودے اور تاریخ» حصے میں ملے گا۔",
+    resetMsg:"نئے سرے سے شروع ہو گیا۔ محفوظ مسودے اور تاریخ پہلے جیسی ہی ہیں۔",
+    untitledDraft:"(بغیر عنوان کا مسودہ)", untitled:"(بغیر عنوان)", open:"کھولیں", del:"مٹائیں",
+    noVideoChosen:"ویڈیو نہیں چنی گئی",
+    riskLow:"خطرہ: کم", riskMid:"خطرہ: درمیانہ", riskHigh:"خطرہ: زیادہ",
+    riskIntro:"یہ اندازہ صرف آپ کے اعلان اور متن سے آیا ہے — کسی ڈیٹا بیس سے ملا کر نہیں دیکھا گیا، اس لیے کوئی فیصد بھی نہیں ہے۔",
+    upTitle:"جس سے خطرہ بڑھا", downTitle:"جس سے خطرہ گھٹا", actionsTitle:"خطرہ گھٹانے کے لیے اب کیا کریں",
+    rNoVideo:"ابھی کوئی ویڈیو نہیں چنی گئی، اس لیے فائل کی تفصیلات جانچی نہیں جا سکیں۔",
+    aNoVideo:"مرحلہ 1 میں اپنے آلے سے ویڈیو چن کر پیش منظر دیکھ لیں۔",
+    rVideoChosen:"ویڈیو چنی گئی ہے اور پیش منظر میں نظر آ رہی ہے: {x}",
+    rOwnYes:"ویڈیو آپ نے خود ریکارڈ کی ہے — اس سے خطرہ گھٹتا ہے۔",
+    rOwnNo:"ویڈیو آپ کی خود ریکارڈ کی ہوئی نہیں ہے (کسی اور کی / ڈاؤن لوڈ کی ہوئی) — یہ سب سے بڑا خطرہ ہے۔",
+    aOwnNo:"ہو سکے تو خود ریکارڈ کی ویڈیو استعمال کریں؛ کسی اور کی ویڈیو ہو تو تحریری اجازت کے بغیر پوسٹ نہ کریں۔",
+    rOwnUnknown:"ویڈیو آپ کی اپنی ہے یا نہیں، یہ نہیں بتایا گیا۔", aOwnUnknown:"مرحلہ 1 میں «خود ریکارڈ کی ہے یا نہیں» سوال کا جواب دیں۔",
+    rMusicOwn:"گانا اپنا ہے یا کوئی گانا نہیں ہے — خطرہ کم۔",
+    rMusicLib:"آپ پلیٹ فارم کی لائبریری کا گانا استعمال کر رہے ہیں۔",
+    aMusicLib:"یاد رکھیں: ایک پلیٹ فارم کی لائبریری کا گانا دوسرے پلیٹ فارم پر جائز نہ بھی ہو — ہر پلیٹ فارم پر الگ سے دیکھیں۔",
+    rMusicLic:"گانے کا لائسنس خریدا ہوا ہے — خطرہ کم۔",
+    aMusicLic:"لائسنس کا ثبوت (رسید/ای میل) سنبھال کر رکھیں، پلیٹ فارم مانگے تو دکھا سکیں گے۔",
+    rMusicOther:"گانا کسی اور کا ہے یا ذریعہ معلوم نہیں — کاپی رائٹ دعوے کی اصل وجہ عام طور پر یہی ہوتی ہے۔",
+    aMusicOther:"گانا بدل کر پلیٹ فارم کی لائبریری کا گانا یا اپنا/لائسنس والا گانا استعمال کریں۔",
+    rMusicUnknown:"گانے کا ذریعہ نہیں بتایا گیا۔", aMusicUnknown:"مرحلہ 1 میں گانے کا ذریعہ بتائیں۔",
+    rClipNo:"آپ نے کسی اور کی کلپ یا تصویر استعمال نہیں کی۔",
+    rClipYes:"آپ نے کسی اور کی کلپ یا تصویر استعمال کی ہے۔",
+    aClipYes:"دوسرے کا حصہ جتنا ہو سکے کم کریں یا اپنے ریکارڈ کیے حصے سے بدل دیں۔",
+    rClipUnknown:"کسی اور کی کلپ/تصویر استعمال کی ہے یا نہیں، یہ نہیں بتایا گیا۔",
+    aClipUnknown:"مرحلہ 1 میں بتائیں کہ کسی اور کی کلپ/تصویر استعمال کی ہے یا نہیں۔",
+    rPermYes:"آپ نے بتایا ہے کہ استعمال کی اجازت ہے۔", aPermYes:"اجازت کا ثبوت سنبھال کر رکھیں۔",
+    rPermNo:"کسی اور کی چیز استعمال کرنے کی اجازت نہیں ہے — اس سے خطرہ براہ راست بڑھتا ہے۔",
+    aPermNo:"اجازت لیں، یا بغیر اجازت والا حصہ ہٹا دیں۔",
+    rPermNA:"اجازت کا سوال لاگو نہیں — آپ نے بتایا ہے کہ سب اپنا ہے۔",
+    rPermUnknown:"اجازت ہے یا نہیں، یہ نہیں بتایا گیا، حالانکہ کسی اور کی چیز استعمال کی بات آئی ہے۔",
+    aPermUnknown:"اجازت ہے یا نہیں، مرحلہ 1 میں بتائیں۔",
+    rRiskyWords:"عنوان/کیپشن میں خطرناک الفاظ ملے: {x}۔ ایسے الفاظ پلیٹ فارم کی توجہ کھینچ سکتے ہیں۔",
+    aRiskyWords:"وہ الفاظ ہٹا کر اپنے الفاظ میں سچا عنوان لکھیں۔",
+    rNoTitle:"عنوان خالی ہے۔", aNoTitle:"اپنے الفاظ میں ایک واضح عنوان لکھیں۔",
+    rNoCaption:"کیپشن خالی ہے۔", aNoCaption:"ویڈیو کے بارے میں اپنے الفاظ میں دو ایک سطر کیپشن لکھیں۔",
+    aLowFinal:"پوسٹ سے پہلے آخری بار پیش منظر دیکھ لیں، اور اپنی ریکارڈنگ/لائسنس کا ثبوت پاس رکھیں۔",
+    checklistTitle:"{x} پر خود پوسٹ کرنے کے مراحل",
+    tt1:"TikTok ایپ کھول کر اپنے اکاؤنٹ میں جائیں۔", tt2:"وہی ویڈیو فائل اپ لوڈ کریں۔",
+    tt3:"کاپی کیا کیپشن پیسٹ کریں۔", tt4:"گانا استعمال کریں تو TikTok کی اپنی لائبریری سے چنیں۔",
+    tt5:"پرائیویسی ترتیبات دیکھ کر، پھر خود پوسٹ کریں۔",
+    yt1:"YouTube ایپ یا YouTube Studio کھولیں۔", yt2:"وہی ویڈیو فائل اپ لوڈ کریں۔",
+    yt3:"عنوان اور تفصیل میں کاپی کیا متن رکھیں۔", yt4:"سامعین (audience) اور مرئیت (visibility) درست کریں۔",
+    yt5:"Studio کی کاپی رائٹ جانچ ختم ہونے تک رک کر، نتیجہ دیکھ کر شائع کریں۔",
+    fb1:"Facebook ایپ میں اپنی پروفائل یا Page پر جائیں۔", fb2:"وہی ویڈیو فائل اپ لوڈ کریں۔",
+    fb3:"کاپی کیا کیپشن پیسٹ کریں۔", fb4:"گانا ہو تو دیکھیں کہ وہ Facebook کی منظور شدہ لائبریری کا ہے یا نہیں۔",
+    fb5:"پیش منظر دیکھ کر خود پوسٹ کریں۔",
+    green:"سبز (Green)", purple:"جامنی (Purple)", orange:"نارنجی (Orange)", black:"کالا (Black)",
+    manualOnly:"صرف دستی پوسٹ — آٹو پوسٹ نہیں",
+    manualOnlyNote:"یاد رکھیں: یہ صرف دستی پوسٹ ہے — یہاں سے Instagram پر آٹو پوسٹ یا لاگ اِن نہیں ہوتا۔",
+    ig1:"Instagram ایپ کھول کر اپنے اکاؤنٹ میں جائیں۔", ig2:"+ دبا کر Reel یا پوسٹ بنانا شروع کریں۔",
+    ig3:"وہی ویڈیو فائل چنیں۔", ig4:"کاپی کیا کیپشن اور ہیش ٹیگز پیسٹ کریں۔",
+    ig5:"کور تصویر اور آڈیو درست ہے یا نہیں دیکھیں — اپنی یا جائز آڈیو استعمال کریں۔",
+    ig6:"سب درست ہو تو خود Share دبا کر پوسٹ کریں۔"
+  }
+  };
+  var RTL = {ar:true, ur:true};
+  var LOCALES = {bn:"bn-BD", en:"en-GB", hi:"hi-IN", ar:"ar-EG", ur:"ur-PK"};
+  var SKEY = "videosafe-prototype-settings";
+  var THEMES = ["blue","green","purple","orange","black"];
+  var curLang = "bn", curNotif = false, curTheme = "blue";
+  try {
+    var savedSettings = JSON.parse(localStorage.getItem(SKEY) || "null");
+    if (savedSettings && I18N[savedSettings.lang]) curLang = savedSettings.lang;
+    if (savedSettings && typeof savedSettings.notif === "boolean") curNotif = savedSettings.notif;
+    if (savedSettings && THEMES.indexOf(savedSettings.theme) > -1) curTheme = savedSettings.theme;
+  } catch(e){}
+  function t(key, arg){
+    var s = (I18N[curLang] && I18N[curLang][key]) || I18N.bn[key] || key;
+    if (arg != null) s = s.split("{x}").join(String(arg));
+    return s;
+  }
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  var fileInput = $("videoFile"), preview = $("preview"), meta = $("meta");
+  var currentFile = null, objectUrl = null, lastResult = null;
+
+  function fmtSize(bytes){
+    if (bytes == null || isNaN(bytes)) return t("unknown");
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+    if (bytes < 1024*1024*1024) return (bytes/(1024*1024)).toFixed(1) + " MB";
+    return (bytes/(1024*1024*1024)).toFixed(2) + " GB";
+  }
+  function fmtDuration(sec){
+    if (!isFinite(sec) || sec == null) return t("unknown");
+    sec = Math.round(sec);
+    var m = Math.floor(sec/60), s = sec % 60;
+    if (m >= 60){ var h = Math.floor(m/60); return h + " " + t("hour") + " " + (m%60) + " " + t("minute") + " " + s + " " + t("second"); }
+    return m + " " + t("minute") + " " + s + " " + t("second");
+  }
+  function refreshMetaValues(){
+    if (!currentFile) return;
+    $("mName").textContent = currentFile.name || t("unknown");
+    $("mSize").textContent = fmtSize(currentFile.size);
+    $("mType").textContent = currentFile.type || t("unknown");
+    if (preview.readyState >= 1 && isFinite(preview.duration)){
+      $("mDuration").textContent = fmtDuration(preview.duration);
+      $("mRes").textContent = (preview.videoWidth && preview.videoHeight)
+        ? preview.videoWidth + " × " + preview.videoHeight + " px" : t("unknown");
+    } else {
+      $("mDuration").textContent = t("reading");
+      $("mRes").textContent = t("reading");
+    }
+  }
+
+  /* ---------- Step 1: video ---------- */
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    currentFile = f;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(f);
+    preview.src = objectUrl;
+    preview.style.display = "block";
+    meta.classList.add("show");
+    refreshMetaValues();
+  });
+  preview.addEventListener("loadedmetadata", refreshMetaValues);
+  preview.addEventListener("error", function(){
+    if (!currentFile) return;
+    $("mDuration").textContent = t("couldNotRead");
+    $("mRes").textContent = t("couldNotRead");
+  });
+  $("removeVideo").addEventListener("click", function(){
+    currentFile = null;
+    fileInput.value = "";
+    preview.removeAttribute("src");
+    preview.load();
+    preview.style.display = "none";
+    meta.classList.remove("show");
+    if (objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
+  });
+
+  /* ---------- Text inputs / copy block ---------- */
+  var titleEl = $("title"), captionEl = $("caption"), tagsEl = $("hashtags");
+  function captionText(){
+    var parts = [];
+    if (titleEl.value.trim()) parts.push(titleEl.value.trim());
+    if (captionEl.value.trim()) parts.push(captionEl.value.trim());
+    if (tagsEl.value.trim()) parts.push(tagsEl.value.trim());
+    return parts.join("\n\n");
+  }
+  function refreshCopy(){
+    var txt = captionText(), block = $("copyBlock");
+    if (txt){ block.textContent = txt; block.classList.remove("empty"); }
+    else { block.textContent = t("copyEmpty"); block.classList.add("empty"); }
+    $("titleCount").textContent = titleEl.value.length ? "(" + titleEl.value.length + " " + t("chars") + ")" : "";
+  }
+  [titleEl, captionEl, tagsEl].forEach(function(el){ el.addEventListener("input", refreshCopy); });
+
+  $("copyBtn").addEventListener("click", function(){
+    var txt = captionText(), msg = $("copyMsg");
+    if (!txt){ msg.textContent = t("copyNoText"); return; }
+    function done(){ msg.textContent = t("copiedMsg"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ msg.textContent = t("copyFail"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+  });
+
+  /* ---------- Declarations ---------- */
+  function radioVal(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function setRadio(name, value){
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function(el){
+      el.checked = (el.value === value);
+    });
+  }
+
+  /* ---------- Local storage (this browser only) ---------- */
+  var HKEY = "videosafe-prototype-history", DKEY = "videosafe-prototype-drafts";
+  function load(key){
+    try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
+    catch(e){ return []; }
+  }
+  function save(key, arr){
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch(e){}
+  }
+  function fmtDate(iso){
+    try {
+      return new Date(iso).toLocaleString(LOCALES[curLang] || "bn-BD", {dateStyle:"medium", timeStyle:"short"});
+    } catch(e){ return iso; }
+  }
+
+  /* ---------- Step 2: risk check ---------- */
+  var RISKY = [
+    "full movie","পুরো সিনেমা","movie clip","সিনেমার দৃশ্য","full song","পুরো গান",
+    "download","ডাউনলোড","leaked","লিক","free download","copyrighted",
+    "no copyright","copyright free","reupload","অন্যের ভিডিও","viral song"
+  ];
+  var LEVEL = {
+    low:  {key:"riskLow",  cls:"low"},
+    mid:  {key:"riskMid",  cls:"mid"},
+    high: {key:"riskHigh", cls:"high"}
+  };
+  function renderResult(){
+    var result = $("result");
+    if (!lastResult){
+      result.className = "result"; result.innerHTML = "";
+      $("notChecked").style.display = "block";
+      return;
+    }
+    function list(titleKey, items){
+      if (!items.length) return "";
+      return "<h4>" + esc(t(titleKey)) + "</h4><ul>" +
+        items.map(function(it){ return "<li>" + esc(t(it[0], it[1])) + "</li>"; }).join("") + "</ul>";
+    }
+    var html = '<span class="risk-badge">' + esc(t(LEVEL[lastResult.level].key)) + "</span>";
+    html += '<p style="margin:6px 0 0">' + esc(t("riskIntro")) + "</p>";
+    html += list("upTitle", lastResult.up);
+    html += list("downTitle", lastResult.down);
+    html += list("actionsTitle", lastResult.actions);
+    result.className = "result show " + LEVEL[lastResult.level].cls;
+    result.innerHTML = html;
+    $("notChecked").style.display = "none";
+  }
+
+  $("checkBtn").addEventListener("click", function(){
+    var score = 0, up = [], down = [], actions = [];
+    var own = radioVal("own"), music = radioVal("music"),
+        clip = radioVal("clip"), perm = radioVal("permission");
+
+    if (!currentFile){
+      score += 1; up.push(["rNoVideo"]); actions.push(["aNoVideo"]);
+    } else {
+      down.push(["rVideoChosen", currentFile.name]);
+    }
+    if (own === "yes"){ score -= 2; down.push(["rOwnYes"]); }
+    else if (own === "no"){ score += 3; up.push(["rOwnNo"]); actions.push(["aOwnNo"]); }
+    else { score += 1; up.push(["rOwnUnknown"]); actions.push(["aOwnUnknown"]); }
+
+    if (music === "own"){ score -= 1; down.push(["rMusicOwn"]); }
+    else if (music === "library"){ down.push(["rMusicLib"]); actions.push(["aMusicLib"]); }
+    else if (music === "licensed"){ score -= 1; down.push(["rMusicLic"]); actions.push(["aMusicLic"]); }
+    else if (music === "other"){ score += 3; up.push(["rMusicOther"]); actions.push(["aMusicOther"]); }
+    else { score += 1; up.push(["rMusicUnknown"]); actions.push(["aMusicUnknown"]); }
+
+    if (clip === "no"){ score -= 1; down.push(["rClipNo"]); }
+    else if (clip === "yes"){ score += 2; up.push(["rClipYes"]); actions.push(["aClipYes"]); }
+    else { score += 1; up.push(["rClipUnknown"]); actions.push(["aClipUnknown"]); }
+
+    if (perm === "yes"){ score -= 1; down.push(["rPermYes"]); actions.push(["aPermYes"]); }
+    else if (perm === "no"){ score += 3; up.push(["rPermNo"]); actions.push(["aPermNo"]); }
+    else if (perm === "na"){ down.push(["rPermNA"]); }
+    else if (clip === "yes" || music === "other" || own === "no"){
+      score += 1; up.push(["rPermUnknown"]); actions.push(["aPermUnknown"]);
+    }
+
+    var text = (titleEl.value + " " + captionEl.value + " " + tagsEl.value).toLowerCase();
+    var found = RISKY.filter(function(w){ return text.indexOf(w.toLowerCase()) !== -1; });
+    if (found.length){
+      score += Math.min(found.length, 3);
+      up.push(["rRiskyWords", found.map(function(w){ return "“" + w + "”"; }).join(", ")]);
+      actions.push(["aRiskyWords"]);
+    }
+    if (!titleEl.value.trim()){ score += 1; up.push(["rNoTitle"]); actions.push(["aNoTitle"]); }
+    if (!captionEl.value.trim()){ score += 1; up.push(["rNoCaption"]); actions.push(["aNoCaption"]); }
+
+    var level = score <= 0 ? "low" : (score <= 3 ? "mid" : "high");
+    if (level === "low" && (!currentFile || !own || !music || !clip)) level = "mid";
+    if (level === "low") actions.push(["aLowFinal"]);
+
+    lastResult = {level: level, up: up, down: down, actions: actions};
+    renderResult();
+    $("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    var history = load(HKEY);
+    history.unshift({
+      date: new Date().toISOString(),
+      file: currentFile ? currentFile.name : "",
+      risk: level,
+      title: titleEl.value.trim()
+    });
+    save(HKEY, history.slice(0, 50));
+    renderHistory();
+  });
+
+  /* ---------- Step 3: platforms ---------- */
+  var CHECKLISTS = {
+    tiktok:   {name:"TikTok",   keys:["tt1","tt2","tt3","tt4","tt5"]},
+    youtube:  {name:"YouTube",  keys:["yt1","yt2","yt3","yt4","yt5"]},
+    facebook: {name:"Facebook", keys:["fb1","fb2","fb3","fb4","fb5"]},
+    instagram:{name:"Instagram",keys:["ig1","ig2","ig3","ig4","ig5","ig6"]}
+  };
+  function renderChecklists(){
+    var chosen = Array.prototype.slice.call(document.querySelectorAll(".platform:checked"))
+      .map(function(el){ return el.value; });
+    $("noPlatform").style.display = chosen.length ? "none" : "block";
+    $("checklists").innerHTML = chosen.map(function(key){
+      var c = CHECKLISTS[key];
+      return '<div class="checklist"><h4>' + esc(t("checklistTitle", c.name)) + "</h4><ol>" +
+        c.keys.map(function(k){ return "<li>" + esc(t(k)) + "</li>"; }).join("") + "</ol>" +
+        (key === "instagram" ? '<p class="manual-note">' + esc(t("manualOnlyNote")) + "</p>" : "") +
+        "</div>";
+    }).join("");
+  }
+  document.querySelectorAll(".platform").forEach(function(el){
+    el.addEventListener("change", renderChecklists);
+  });
+
+  /* ---------- Drafts ---------- */
+  function renderDrafts(){
+    var drafts = load(DKEY), list = $("draftList");
+    $("draftEmpty").style.display = drafts.length ? "none" : "block";
+    list.innerHTML = drafts.map(function(d, i){
+      return '<div class="entry"><div class="info">' +
+        '<div class="t">' + esc(d.title || t("untitledDraft")) + "</div>" +
+        '<div class="d">' + esc(fmtDate(d.date)) + (d.caption ? " · " + esc(d.caption.slice(0, 80)) : "") + "</div></div>" +
+        '<div class="acts">' +
+        '<button type="button" class="btn small" data-load-draft="' + i + '">' + esc(t("open")) + "</button>" +
+        '<button type="button" class="btn small danger" data-del-draft="' + i + '">' + esc(t("del")) + "</button>" +
+        "</div></div>";
+    }).join("");
+    list.querySelectorAll("[data-load-draft]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var d = load(DKEY)[Number(btn.getAttribute("data-load-draft"))];
+        if (!d) return;
+        titleEl.value = d.title || "";
+        captionEl.value = d.caption || "";
+        tagsEl.value = d.hashtags || "";
+        setRadio("own", d.own || "");
+        setRadio("music", d.music || "");
+        setRadio("clip", d.clip || "");
+        setRadio("permission", d.permission || "");
+        refreshCopy();
+        $("draftMsg").textContent = t("draftOpened");
+        document.getElementById("step1").scrollIntoView({behavior:"smooth"});
+      });
+    });
+    list.querySelectorAll("[data-del-draft]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var drafts2 = load(DKEY);
+        drafts2.splice(Number(btn.getAttribute("data-del-draft")), 1);
+        save(DKEY, drafts2);
+        renderDrafts();
+      });
+    });
+  }
+  $("saveDraft").addEventListener("click", function(){
+    var drafts = load(DKEY);
+    drafts.unshift({
+      date: new Date().toISOString(),
+      title: titleEl.value, caption: captionEl.value, hashtags: tagsEl.value,
+      own: radioVal("own"), music: radioVal("music"),
+      clip: radioVal("clip"), permission: radioVal("permission")
+    });
+    save(DKEY, drafts.slice(0, 30));
+    renderDrafts();
+    $("draftMsg").textContent = t("draftSaved");
+  });
+
+  /* ---------- History ---------- */
+  function renderHistory(){
+    var history = load(HKEY), list = $("historyList");
+    $("historyEmpty").style.display = history.length ? "none" : "block";
+    $("clearHistoryRow").style.display = history.length ? "flex" : "none";
+    list.innerHTML = history.map(function(h){
+      var lv = LEVEL[h.risk] || LEVEL.mid;
+      var fileLabel = (!h.file || h.file === "ভিডিও বাছা হয়নি") ? t("noVideoChosen") : h.file;
+      return '<div class="entry"><div class="info">' +
+        '<div class="t">' + esc(h.title || t("untitled")) + ' <span class="pill ' + lv.cls + '">' + esc(t(lv.key)) + "</span></div>" +
+        '<div class="d">' + esc(fmtDate(h.date)) + " · " + esc(fileLabel) + "</div></div></div>";
+    }).join("");
+  }
+  $("clearHistory").addEventListener("click", function(){
+    save(HKEY, []);
+    renderHistory();
+  });
+
+  /* ---------- Reset ---------- */
+  $("resetAll").addEventListener("click", function(){
+    $("removeVideo").click();
+    titleEl.value = ""; captionEl.value = ""; tagsEl.value = "";
+    ["own","music","clip","permission"].forEach(function(n){ setRadio(n, ""); });
+    document.querySelectorAll(".platform").forEach(function(el){ el.checked = false; });
+    renderChecklists();
+    refreshCopy();
+    lastResult = null;
+    renderResult();
+    $("copyMsg").textContent = "";
+    $("draftMsg").textContent = t("resetMsg");
+  });
+
+  /* ---------- Language + Settings ---------- */
+  function applyTheme(){
+    document.documentElement.setAttribute("data-theme", curTheme);
+  }
+  function syncSettingsControls(){
+    document.querySelectorAll(".lang-select").forEach(function(sel){ sel.value = curLang; });
+    document.querySelectorAll(".notif-toggle").forEach(function(tg){ tg.checked = curNotif; });
+    document.querySelectorAll(".notif-state").forEach(function(el){
+      el.textContent = curNotif ? t("on") : t("off");
+    });
+    document.querySelectorAll('input[name="theme"]').forEach(function(r){
+      r.checked = (r.value === curTheme);
+    });
+  }
+  function applyLanguage(){
+    document.documentElement.lang = curLang;
+    document.documentElement.dir = RTL[curLang] ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll(".settings").forEach(function(el){
+      el.setAttribute("aria-label", t("settings"));
+    });
+    document.querySelectorAll(".lang-select").forEach(function(sel){
+      sel.setAttribute("aria-label", t("language"));
+    });
+    syncSettingsControls();
+    refreshCopy();
+    refreshMetaValues();
+    renderResult();
+    renderChecklists();
+    renderDrafts();
+    renderHistory();
+  }
+  document.querySelectorAll(".save-settings").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var section = btn.closest(".settings");
+      var sel = section ? section.querySelector(".lang-select") : null;
+      var tg = section ? section.querySelector(".notif-toggle") : null;
+      var th = section ? section.querySelector('input[name="theme"]:checked') : null;
+      if (sel && I18N[sel.value]) curLang = sel.value;
+      if (tg) curNotif = !!tg.checked;
+      if (th && THEMES.indexOf(th.value) > -1) curTheme = th.value;
+      try { localStorage.setItem(SKEY, JSON.stringify({lang: curLang, notif: curNotif, theme: curTheme})); } catch(e){}
+      applyTheme();
+      $("copyMsg").textContent = "";
+      $("draftMsg").textContent = "";
+      applyLanguage();
+      document.querySelectorAll(".settings-msg").forEach(function(el){
+        el.textContent = t("settingsSaved");
+      });
+    });
+  });
+  document.querySelectorAll(".notif-toggle").forEach(function(tg){
+    tg.addEventListener("change", function(){
+      var section = tg.closest(".settings");
+      var state = section ? section.querySelector(".notif-state") : null;
+      if (state) state.textContent = tg.checked ? t("on") : t("off");
+    });
+  });
+
+  /* ---------- Bottom navigation ---------- */
+  var navItems = Array.prototype.slice.call(document.querySelectorAll(".bottom-nav a[data-nav]"));
+  var navLockUntil = 0;
+  function setActiveNav(key){
+    navItems.forEach(function(a){
+      var on = a.getAttribute("data-nav") === key;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  var navTargets = {
+    home: null, upload: "step1", drafts: "draftsSection",
+    history: "historySection", settings: "settingsBottom"
+  };
+  navItems.forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      var key = a.getAttribute("data-nav");
+      setActiveNav(key);
+      navLockUntil = Date.now() + 1000;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var behavior = reduce ? "auto" : "smooth";
+      var id = navTargets[key];
+      if (!id) { window.scrollTo({top: 0, behavior: behavior}); return; }
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({behavior: behavior, block: "start"});
+    });
+  });
+  var navSpyQueued = false;
+  function navSpy(){
+    navSpyQueued = false;
+    if (Date.now() < navLockUntil) return;
+    var doc = document.documentElement;
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) { setActiveNav("settings"); return; }
+    var order = ["upload", "drafts", "history", "settings"];
+    var current = "home";
+    order.forEach(function(key){
+      var el = document.getElementById(navTargets[key]);
+      if (el && el.getBoundingClientRect().top <= 120) current = key;
+    });
+    setActiveNav(current);
+  }
+  window.addEventListener("scroll", function(){
+    if (!navSpyQueued) { navSpyQueued = true; window.requestAnimationFrame(navSpy); }
+  }, {passive: true});
+  window.addEventListener("resize", navSpy);
+
+  applyTheme();
+  applyLanguage();
+})();
+</script>
+</body>
+</html>
