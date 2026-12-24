@@ -68,10 +68,6 @@ nav.bottom button.active{color:var(--accent)}
   <h1>VideoSafe</h1>
   <div class="tagline">ONE UPLOAD • EVERYWHERE</div>
   <div class="version"><span data-i18n="version">ভার্সন</span>: 1.0.0</div>
-  <div class="langbar">
-    <button id="langBn" class="active" onclick="setLang('bn')">বাংলা</button>
-    <button id="langEn" onclick="setLang('en')">English</button>
-  </div>
 </header>
 
 <main>
@@ -103,13 +99,6 @@ nav.bottom button.active{color:var(--accent)}
       <option value="famous" data-i18n="musicFamous">জনপ্রিয় গান / সিনেমার গান</option>
     </select>
 
-    <label class="q" data-i18n="qClips">অন্যের ক্লিপ বা ছবি আছে?</label>
-    <select id="qClips">
-      <option value="" data-i18n="choose">বেছে নিন</option>
-      <option value="no" data-i18n="noClips">না, নেই</option>
-      <option value="yes" data-i18n="yesClips">হ্যাঁ, আছে</option>
-    </select>
-
     <label class="q" data-i18n="qPerm">অনুমতি আছে?</label>
     <select id="qPerm">
       <option value="" data-i18n="choose">বেছে নিন</option>
@@ -130,7 +119,6 @@ nav.bottom button.active{color:var(--accent)}
     <label class="q" data-i18n="tagsLabel">হ্যাশট্যাগ</label>
     <input type="text" id="fTags" placeholder="#VideoSafe #ProbashiAmin">
     <button class="btn secondary" onclick="copyCaption()" data-i18n="copyBtn">ক্যাপশন কপি করুন</button>
-    <button class="btn" onclick="saveDraft()" data-i18n="draftBtn">ড্রাফট সেভ করুন</button>
     <p class="note" id="copyMsg" style="margin-top:8px"></p>
   </section>
 
@@ -172,11 +160,6 @@ nav.bottom button.active{color:var(--accent)}
     <div id="historyList"></div>
   </section>
 
-  <section class="card" id="sec-drafts">
-    <h2 data-i18n="draftsTitle">ড্রাফট</h2>
-    <div id="draftList"></div>
-  </section>
-
   <section class="card" id="sec-settings">
     <h2 data-i18n="settingsTitle">সেটিংস</h2>
     <label class="q" data-i18n="langLabel">ভাষা</label>
@@ -197,23 +180,19 @@ nav.bottom button.active{color:var(--accent)}
       <span data-i18n="devLabel">ডেভেলপার</span>: Abdul Amin, Sylhet, Bangladesh<br>
       <span data-i18n="version">ভার্সন</span>: 1.0.0
     </p>
-    <a class="btn secondary" href="privacy.html" data-i18n="privacyLink">গোপনীয়তা নীতি</a>
-    <a class="btn secondary" href="terms.html" data-i18n="termsLink">সেবার শর্ত</a>
-    <a class="btn secondary" href="mailto:videosafeautopost@gmail.com" data-i18n="supportBtn">সাপোর্ট / যোগাযোগ</a>
   </section>
 
   <footer>
     <span data-i18n="supportLabel">সাপোর্ট</span>: videosafeautopost@gmail.com<br>
     © 2026 VideoSafe — Abdul Amin. All rights reserved.<br>
-    <a href="#sec-home">About Us</a> | <a href="mailto:videosafeautopost@gmail.com">Contact Us</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a>
+    <a href="#sec-home">About Us</a> | <a href="mailto:videosafeautopost@gmail.com">Contact Us</a> | <a href="https://videosafeapp.com/privacy">Privacy Policy</a> | <a href="https://videosafeapp.com/terms">Terms of Service</a>
   </footer>
 </main>
 
 <nav class="bottom">
   <button class="active" onclick="go('sec-home',this)"><span class="ic">🏠</span><span data-i18n="navHome">হোম</span></button>
-  <button onclick="go('sec-history',this)"><span class="ic">🕘</span><span data-i18n="navHistory">হিস্টোরি</span></button>
   <button onclick="go('sec-upload',this)"><span class="ic">⬆️</span><span data-i18n="navUpload">আপলোড</span></button>
-  <button onclick="go('sec-drafts',this)"><span class="ic">📝</span><span data-i18n="navDrafts">ড্রাফট</span></button>
+  <button onclick="go('sec-history',this)"><span class="ic">🕘</span><span data-i18n="navHistory">হিস্টোরি</span></button>
   <button onclick="go('sec-settings',this)"><span class="ic">⚙️</span><span data-i18n="navSettings">সেটিংস</span></button>
 </nav>
 
@@ -249,15 +228,14 @@ document.getElementById("videoFile").addEventListener("change",function(e){
    "<b>"+t("mRes")+":</b> "+v.videoWidth+" × "+v.videoHeight;};});
 function checkRisk(){
  var own=document.getElementById("qOwn").value,mus=document.getElementById("qMusic").value,
-     clips=document.getElementById("qClips").value,perm=document.getElementById("qPerm").value;
+     perm=document.getElementById("qPerm").value;
  var box=document.getElementById("result");
- if(!own||!mus||!clips||!perm){box.className="result";box.innerHTML=t("answerAll");return}
+ if(!own||!mus||!perm){box.className="result";box.innerHTML=t("answerAll");return}
  var score=0,reasons=[];
  if(own==="yes")reasons.push(t("rOwn"));else{score+=3;reasons.push(t("rNotOwn"))}
  if(mus==="none")reasons.push(t("rNoMusic"));
  else if(mus==="library"){score+=1;reasons.push(t("rLibMusic"))}
  else{score+=3;reasons.push(t("rFamous"))}
- if(clips==="yes"){score+=2;reasons.push(t("rClips"))}else reasons.push(t("rNoClips"));
  if(perm==="yes")reasons.push(t("rPerm"));else{score+=2;reasons.push(t("rNoPerm"))}
  var level,cls,next;
  if(score<=1){level=t("riskLow");cls="low";next=t("nextLow")}
